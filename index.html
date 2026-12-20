@@ -309,7 +309,7 @@ const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const isAr=s=>/[\u0600-\u06FF]/.test(s);
 const shuffleArr=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function guessLang(){const l=(navigator.language||"en").slice(0,2);return T[l]?l:"en"}
-function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0}}
+function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0,meta:Array.from({length:25},()=>({steps:[],m:0})),pledge:null,view:"card"}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.cells)||S.cells.length!==25)S=blank();
@@ -326,7 +326,15 @@ function toast(msg){const e=$("toast");e.textContent=msg;e.classList.remove("hid
 /* ---------- link encoding ---------- */
 function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");const bin=atob(s);const b=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b))}
-const siteUrl=()=>location.protocol.startsWith("http")?location.origin+location.pathname:"https://hibadoi.github.io/bingo2027/";
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const siteUrl=()=>!NATIVE&&location.protocol.startsWith("http")&&location.hostname!=="localhost"?location.origin+location.pathname:"https://hibadoi.github.io/bingo2027/";
+/* inside the Android/iPhone app: save to a file, then open the phone's share menu */
+const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
+async function nativeShare(blob,name,text){
+  const P=window.Capacitor.Plugins,b64=await blobB64(blob);
+  const w=await P.Filesystem.writeFile({path:name,data:b64,directory:"CACHE"});
+  await P.Share.share({title:"Bingo 2027",text,files:[w.uri],dialogTitle:"Bingo 2027"});
+}
 const siteShort=()=>siteUrl().replace(/^https?:\/\//,"").replace(/\/$/,"").replace(/\/index\.html$/,"");
 function cardLink(){const d=S.done.reduce((m,v,i)=>v?m|(1<<i):m,0);return siteUrl()+"#c="+enc({n:S.name.slice(0,24),t:S.theme,l:S.lang,c:S.cells.map(x=>x.slice(0,60)),d})}
 
@@ -443,7 +451,7 @@ $("modeBtn").addEventListener("click",()=>{
 let clearArm=0;
 $("clearBtn").addEventListener("click",()=>{
   if(Date.now()-clearArm>3000){clearArm=Date.now();toast(t().clearAgain);return}
-  const keep={lang:S.lang,theme:S.theme,name:S.name};S=Object.assign(blank(),keep);S.cells[12]=t().free;save();renderAll();toast("✓")});
+  const keep={lang:S.lang,theme:S.theme,name:S.name,view:"card"};S=Object.assign(blank(),keep);S.cells[12]=t().free;save();renderAll();setView("card");toast("✓")});
 
 /* ---------- v2: list, steps, pledge ---------- */
 if(!Array.isArray(S.meta)||S.meta.length!==25)S.meta=Array.from({length:25},()=>({steps:[],m:0}));
@@ -532,7 +540,9 @@ $("icsBtn").addEventListener("click",()=>{
     "DTSTART:"+d+"T190000","DURATION:PT15M","RRULE:FREQ=MONTHLY;BYMONTHDAY=1;COUNT="+count,
     "SUMMARY:Bingo 2027 check-in","DESCRIPTION:"+t().trackHint+" "+url,"URL:"+url,
     "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Bingo 2027","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="bingo-2027-check-ins.ics";document.body.appendChild(a);a.click();a.remove();toast(t().icsDone);
+  const icsBlob=new Blob([ics],{type:"text/calendar"});
+  if(NATIVE){nativeShare(icsBlob,"bingo-2027-check-ins.ics","Bingo 2027").catch(()=>{});return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(icsBlob);a.download="bingo-2027-check-ins.ics";document.body.appendChild(a);a.click();a.remove();toast(t().icsDone);
 });
 
 /* pledge */
@@ -702,12 +712,13 @@ function closeShare(){$("shareSheet").classList.add("hide")}
 $("ssClose").addEventListener("click",closeShare);
 $("shareSheet").addEventListener("click",e=>{if(e.target.id==="shareSheet")closeShare()});
 document.querySelector(".seg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;fmtSel=b.dataset.fmt;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));await refreshShot()});
-function saveImg(){if(!lastBlob)return;const a=document.createElement("a");a.href=URL.createObjectURL(lastBlob);a.download=`bingo-2027-${fmtSel}.png`;document.body.appendChild(a);a.click();a.remove();toast(t().saved)}
+async function saveImg(){if(!lastBlob)return;if(NATIVE){try{await nativeShare(lastBlob,`bingo-2027-${fmtSel}.png`,"")}catch(e){}return}const a=document.createElement("a");a.href=URL.createObjectURL(lastBlob);a.download=`bingo-2027-${fmtSel}.png`;document.body.appendChild(a);a.click();a.remove();toast(t().saved)}
 $("doSave").addEventListener("click",saveImg);
 $("doShare").addEventListener("click",async()=>{
   if(!lastBlob)await refreshShot();
   const pl=shareKind==="pledge"&&S.pledge,file=new File([lastBlob],pl?`bingo-2027-pledge.png`:`bingo-2027.png`,{type:"image/png"}),link=pl?pledgeLink():cardLink(),text=(pl?fmt(t().plShareText,{x:iso(stakeTxt(S.pledge))}):t().shareText)+" "+link;
   try{
+    if(NATIVE){await nativeShare(lastBlob,file.name,text);return}
     if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text});
     else if(navigator.share)await navigator.share({text,url:link});
     else{saveImg();await copyLink()}
@@ -743,12 +754,12 @@ function celebrate(){
 
 /* ---------- install ---------- */
 let deferred=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+addEventListener("beforeinstallprompt",e=>{if(NATIVE)return;e.preventDefault();deferred=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installBtn").hidden=true});
 
 renderAll();setView(view);readHash();
 addEventListener("hashchange",()=>{document.getElementById("friendBox")?.remove();readHash()});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!NATIVE&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
 </body>

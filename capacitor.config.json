@@ -1,0 +1,6 @@
+{
+  "appId": "com.morad.bingo2027",
+  "appName": "Bingo 2027",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ff6b4a" }
+}
