@@ -89,7 +89,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <div class="tabs" id="tabs" role="tablist">
     <button data-v="card" class="on" role="tab"><span data-i="vCard">Card</span></button>
     <button data-v="list" role="tab"><span data-i="vList">List</span></button>
-    <button data-v="pledge" role="tab"><span data-i="vPledge">Pledge</span><span class="star">★</span></button>
+    <button data-v="plus" role="tab"><span data-i="vPlus">Plus</span><span class="star">★</span></button>
   </div>
   <section class="board" id="board">
     <div class="bhead">
@@ -180,32 +180,28 @@ footer a{color:#fff}
     <button class="ghost" id="icsBtn" style="width:100%;margin-top:12px" data-i="checkins">Add monthly check-ins to my calendar</button>
   </section>
 
-  <section class="panel hide" id="pledgeView">
-    <div id="plForm">
-      <h2 data-i="plTitle">Put something on the line</h2>
-      <p class="why" data-i="plWhy"></p>
-      <div class="field"><label for="plStake" data-i="plStake">My stake</label>
-        <div class="two"><input id="plStake" type="number" inputmode="numeric" min="1" placeholder="200"><select id="plCur"><option>MAD</option><option>EUR</option><option>USD</option><option>GBP</option><option>SAR</option><option>AED</option><option>DZD</option><option>TND</option></select></div></div>
-      <div class="field"><label for="plTarget" data-i="plTarget">My target</label>
-        <select id="plTarget"><option value="bingo" data-i="tBingo">1 line</option><option value="half" data-i="tHalf">12</option><option value="all" data-i="tAll">24</option></select></div>
-      <div class="field"><label for="plTo" data-i="plTo">Goes to</label>
-        <select id="plTo"><option value="charity" data-i="toCharity">Charity</option><option value="ref" data-i="toRef">Referee</option></select></div>
-      <div class="field" id="plCauseBox"><label for="plCause" data-i="plCause">Cause</label><input id="plCause" maxlength="40" data-ph="plCausePh"></div>
-      <div class="field"><label for="plRef" data-i="plRef">Referee</label><input id="plRef" maxlength="24" data-ph="plRefPh"></div>
-      <button class="big" id="plSign" style="width:100%;margin-top:16px" data-i="plSign">Sign my pledge</button>
-    </div>
-    <div id="plStatus" class="hide">
-      <div class="plstat">
-        <div class="amt" id="plAmt"></div><div class="on" data-i="plOn">on the line</div>
-        <div class="plbig" id="plProg"></div>
-        <div class="bar" style="height:10px"><i id="plBar"></i></div>
-        <p id="plLeft" class="lsum"></p>
-        <p id="plRule"></p>
-        <div id="plResult" class="plresult hide"></div>
-      </div>
-      <button class="big" id="plShareBtn" style="width:100%" data-i="plShare">Send to my referee</button>
-      <button class="ghost" id="plBreakBtn" style="width:100%;margin-top:10px" data-i="plBreak">Cancel pledge</button>
-    </div>
+<style>
+.cmp{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.cmp th{font-size:13px;color:var(--sub);font-weight:700;padding:6px 4px;text-align:center}
+.cmp th:first-child{text-align:start}
+.cmp td{padding:10px 4px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);text-align:center;width:56px}
+.cmp td:first-child{text-align:start;width:auto}
+.yes{color:var(--mark);font-weight:700}.no{color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.pbadge{background:var(--accent);color:#2b1a12;border-radius:14px;padding:12px;font-weight:700;text-align:center}
+.buy{display:grid;place-items:center;text-decoration:none;background:var(--ink);color:var(--card);border-radius:18px;min-height:56px;font-weight:700;font-size:18px}
+.opt{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.opt input{width:22px;height:22px;accent-color:var(--mark)}
+.lock{position:relative}
+.lock::after{content:"🔒";position:absolute;right:-4px;bottom:-4px;font-size:14px}
+.locked{text-align:center;padding:10px 0}
+</style>
+  <section class="panel hide" id="plusView">
+    <h2 data-i="plusTitle">Bingo 2027 Plus</h2>
+    <p class="why" data-i="plusSub"></p>
+    <table class="cmp"><thead><tr><th></th><th data-i="fFree">Free</th><th data-i="fPlus">Plus</th></tr></thead>
+      <tbody id="cmpBody"></tbody></table>
+    <div id="plusCta"></div>
+    <label class="opt" id="noMarkRow"><input type="checkbox" id="noMarkChk"><span data-i="noMark"></span></label>
   </section>
 
   <section class="panel">
@@ -266,11 +262,11 @@ footer a{color:#fff}
 {
 /* ---------- words ---------- */
 const T={
-en:{hero:"Turn your 2027 goals into a game",heroSub:"Fill 24 squares, post your card, and tick goals all year. Get 5 in a row: BINGO.",namePh:"Your name",filled:"{n}/24 filled",done:"{n}/24 done",editHint:"Tap a square to write a goal, or pick ideas below.",trackHint:"Tap a square when you achieve it. 5 in a row = BINGO.",toTrack:"Done! Start tracking",toEdit:"Edit my goals",share:"Share my card",shareNow:"Share",install:"Install app",ideas:"Need ideas? Tap to add",surprise:"Fill the rest for me",shuffle:"Shuffle",theme:"Colour",clear:"Start over",clearAgain:"Tap again to erase everything",footer:"Free, no sign-up. Your card stays on your phone.",cellTitle:"Your goal",cellPh:"e.g. Read 12 books",saveBtn:"Save",remove:"Clear square",cancel:"Cancel",story:"Story",post:"Post",save:"Save image",link:"Copy link",close:"Close",copied:"Link copied. Send it to a friend!",saved:"Image saved",full:"Your card is full",needMore:"Fill all 24 squares first ({n} left)",bingo:"BINGO!",bingoN:"{n} BINGO",free:"Be proud of myself",goalsOf:"{name}'s goals",myGoals:"My goals for 2027",makeYours:"Make yours",shareText:"My 2027 goals bingo. Make yours in 60 seconds:",friendTitle:"{name} shared their 2027 Bingo",friendMine:"Make my own card",friendBack:"Back to my card",year:"2027",vCard:"Card",vList:"List",vPledge:"Pledge",listTitle:"My goals, step by step",listSum:"{d}/24 done · {s} steps ticked",listEmpty:"Fill your card first, then plan each goal here.",steps:"{a}/{b} steps",addStep:"Add",stepPh:"Add a step, e.g. buy running shoes",month:"Target month",noMonth:"Any time",checkins:"Add monthly check-ins to my calendar",icsDone:"Calendar file saved. Open it to add the reminders.",autoDone:"All steps done. Goal ticked!",plTitle:"Put something on the line",plWhy:"Goals with a stake are much harder to give up on. Choose an amount and a referee. Hit your target and you keep it. Miss it and the money goes where you chose. The app never holds your money: your referee keeps you honest.",plStake:"My stake",plTarget:"My target by 31 Dec 2027",tBingo:"At least 1 BINGO line",tHalf:"12 goals out of 24",tAll:"All 24 goals",plTo:"If I miss it, the money goes to",toCharity:"A charity or cause",toRef:"My referee",plCause:"Which charity or cause?",plCausePh:"e.g. food bank, orphanage, mosque",plRef:"My referee",plRefPh:"A friend who will check on me",plSign:"Sign my pledge",plNeedCard:"Fill all 24 squares first",plNeed:"Add your name, a stake and a referee",plOn:"on the line",plProg:"{a}/{b} toward my target",plLeft:"{n} days left",plShare:"Send to my referee",plBreak:"Cancel pledge",plBreakAgain:"Tap again to cancel your pledge",plWon:"You did it! You keep your {x}.",plLost:"Time to pay: {x} to {to}.",plImgTitle:"MY 2027 PLEDGE",plLine1:"I put {x} on the line.",plLine2:"If I don't reach {t} by 31 Dec 2027,",plLine3:"it goes to {to}.",plRefLine:"Referee: {r}",plRefereeView:"{name} made you their referee",plRefereeSub:"Check on them on the 1st of every month. Don't let them off easy.",plShareText:"I bet {x} on my 2027 goals. You're my referee:",tShortBingo:"1 BINGO line",tShortHalf:"12 goals",tShortAll:"all 24 goals",refWord:"my referee",goalsDone:"{n} goals",bingoLines:"{n} BINGO lines",
+en:{vPlus:"Plus",plusTitle:"Bingo 2027 Plus",plusSub:"More tools to actually reach your goals.",fFree:"Free",fPlus:"Plus",f1:"Bingo card, ideas and tracking",f2:"Share to your Story and send to friends",f3:"Goal list with steps and target months",f4:"Monthly check-ins in your calendar",f5:"All 6 colours (2 in Free)",f6:"Images without the \"Make yours\" line",plusFree:"Plus is free during launch. Enjoy every feature!",plusBuy:"Get Plus · {p}",plusHave:"You have Plus. Thank you!",noMark:"Hide the \"Make yours\" line on my images",plusOnly:"This is a Plus feature",plusLocked:"The goal list is part of Plus.",seePlus:"See Plus",hero:"Turn your 2027 goals into a game",heroSub:"Fill 24 squares, post your card, and tick goals all year. Get 5 in a row: BINGO.",namePh:"Your name",filled:"{n}/24 filled",done:"{n}/24 done",editHint:"Tap a square to write a goal, or pick ideas below.",trackHint:"Tap a square when you achieve it. 5 in a row = BINGO.",toTrack:"Done! Start tracking",toEdit:"Edit my goals",share:"Share my card",shareNow:"Share",install:"Install app",ideas:"Need ideas? Tap to add",surprise:"Fill the rest for me",shuffle:"Shuffle",theme:"Colour",clear:"Start over",clearAgain:"Tap again to erase everything",footer:"Free, no sign-up. Your card stays on your phone.",cellTitle:"Your goal",cellPh:"e.g. Read 12 books",saveBtn:"Save",remove:"Clear square",cancel:"Cancel",story:"Story",post:"Post",save:"Save image",link:"Copy link",close:"Close",copied:"Link copied. Send it to a friend!",saved:"Image saved",full:"Your card is full",needMore:"Fill all 24 squares first ({n} left)",bingo:"BINGO!",bingoN:"{n} BINGO",free:"Be proud of myself",goalsOf:"{name}'s goals",myGoals:"My goals for 2027",makeYours:"Make yours",shareText:"My 2027 goals bingo. Make yours in 60 seconds:",friendTitle:"{name} shared their 2027 Bingo",friendMine:"Make my own card",friendBack:"Back to my card",year:"2027",vCard:"Card",vList:"List",listTitle:"My goals, step by step",listSum:"{d}/24 done · {s} steps ticked",listEmpty:"Fill your card first, then plan each goal here.",steps:"{a}/{b} steps",addStep:"Add",stepPh:"Add a step, e.g. buy running shoes",month:"Target month",noMonth:"Any time",checkins:"Add monthly check-ins to my calendar",icsDone:"Calendar file saved. Open it to add the reminders.",autoDone:"All steps done. Goal ticked!",goalsDone:"{n} goals",bingoLines:"{n} BINGO lines",
 cats:{health:"Health",money:"Money",growth:"Growth",fun:"Fun & travel",people:"People",calm:"Faith & calm"}},
-fr:{hero:"Transforme tes objectifs 2027 en jeu",heroSub:"Remplis 24 cases, poste ta carte et coche tes objectifs toute l'année. 5 alignées : BINGO.",namePh:"Ton prénom",filled:"{n}/24 remplies",done:"{n}/24 réussies",editHint:"Touche une case pour écrire un objectif, ou choisis une idée plus bas.",trackHint:"Touche une case quand tu l'as réussie. 5 alignées = BINGO.",toTrack:"C'est fait ! Je commence",toEdit:"Modifier mes objectifs",share:"Partager ma carte",shareNow:"Partager",install:"Installer l'app",ideas:"Besoin d'idées ? Touche pour ajouter",surprise:"Remplis le reste pour moi",shuffle:"Mélanger",theme:"Couleur",clear:"Recommencer",clearAgain:"Touche encore pour tout effacer",footer:"Gratuit, sans inscription. Ta carte reste sur ton téléphone.",cellTitle:"Ton objectif",cellPh:"ex. Lire 12 livres",saveBtn:"Enregistrer",remove:"Vider la case",cancel:"Annuler",story:"Story",post:"Post",save:"Enregistrer l'image",link:"Copier le lien",close:"Fermer",copied:"Lien copié. Envoie-le à un ami !",saved:"Image enregistrée",full:"Ta carte est pleine",needMore:"Remplis d'abord les 24 cases (encore {n})",bingo:"BINGO !",bingoN:"{n} BINGO",free:"Être fier(e) de moi",goalsOf:"Les objectifs de {name}",myGoals:"Mes objectifs 2027",makeYours:"Crée la tienne",shareText:"Mon bingo d'objectifs 2027. Crée le tien en 60 secondes :",friendTitle:"{name} a partagé son Bingo 2027",friendMine:"Créer ma carte",friendBack:"Revenir à ma carte",year:"2027",vCard:"Carte",vList:"Liste",vPledge:"Pari",listTitle:"Mes objectifs, étape par étape",listSum:"{d}/24 réussis · {s} étapes cochées",listEmpty:"Remplis d'abord ta carte, puis planifie chaque objectif ici.",steps:"{a}/{b} étapes",addStep:"Ajouter",stepPh:"Ajoute une étape, ex. acheter des baskets",month:"Mois visé",noMonth:"N'importe quand",checkins:"Ajouter un rappel chaque mois à mon agenda",icsDone:"Fichier agenda enregistré. Ouvre-le pour ajouter les rappels.",autoDone:"Toutes les étapes faites. Objectif coché !",plTitle:"Mets quelque chose en jeu",plWhy:"Un objectif avec une mise, on l'abandonne beaucoup moins. Choisis un montant et un arbitre. Tu atteins ton objectif : tu gardes ton argent. Tu le rates : l'argent va où tu as choisi. L'app ne touche jamais ton argent : ton arbitre te tient parole.",plStake:"Ma mise",plTarget:"Mon objectif d'ici le 31 déc. 2027",tBingo:"Au moins 1 ligne BINGO",tHalf:"12 objectifs sur 24",tAll:"Les 24 objectifs",plTo:"Si je rate, l'argent va à",toCharity:"Une association ou une cause",toRef:"Mon arbitre",plCause:"Quelle association ou cause ?",plCausePh:"ex. banque alimentaire, orphelinat, mosquée",plRef:"Mon arbitre",plRefPh:"Un ami qui va me surveiller",plSign:"Signer mon pari",plNeedCard:"Remplis d'abord les 24 cases",plNeed:"Ajoute ton prénom, une mise et un arbitre",plOn:"en jeu",plProg:"{a}/{b} vers mon objectif",plLeft:"Encore {n} jours",plShare:"Envoyer à mon arbitre",plBreak:"Annuler le pari",plBreakAgain:"Touche encore pour annuler ton pari",plWon:"Tu as réussi ! Tu gardes tes {x}.",plLost:"Il est temps de payer : {x} pour {to}.",plImgTitle:"MON PARI 2027",plLine1:"Je mets {x} en jeu.",plLine2:"Si je n'atteins pas {t} d'ici le 31 déc. 2027,",plLine3:"l'argent ira à {to}.",plRefLine:"Arbitre : {r}",plRefereeView:"{name} t'a choisi(e) comme arbitre",plRefereeSub:"Prends des nouvelles le 1er de chaque mois. Ne laisse rien passer.",plShareText:"J'ai parié {x} sur mes objectifs 2027. Tu es mon arbitre :",tShortBingo:"1 ligne BINGO",tShortHalf:"12 objectifs",tShortAll:"les 24 objectifs",refWord:"mon arbitre",goalsDone:"{n} objectifs",bingoLines:"{n} lignes BINGO",
+fr:{vPlus:"Plus",plusTitle:"Bingo 2027 Plus",plusSub:"Plus d'outils pour vraiment atteindre tes objectifs.",fFree:"Gratuit",fPlus:"Plus",f1:"Carte bingo, idées et suivi",f2:"Partage en Story et envoi aux amis",f3:"Liste d'objectifs avec étapes et mois visé",f4:"Rappel chaque mois dans ton agenda",f5:"Les 6 couleurs (2 en gratuit)",f6:"Images sans la ligne « Crée la tienne »",plusFree:"Plus est gratuit pendant le lancement. Profite de tout !",plusBuy:"Obtenir Plus · {p}",plusHave:"Tu as Plus. Merci !",noMark:"Masquer la ligne « Crée la tienne » sur mes images",plusOnly:"C'est une fonction Plus",plusLocked:"La liste d'objectifs fait partie de Plus.",seePlus:"Voir Plus",hero:"Transforme tes objectifs 2027 en jeu",heroSub:"Remplis 24 cases, poste ta carte et coche tes objectifs toute l'année. 5 alignées : BINGO.",namePh:"Ton prénom",filled:"{n}/24 remplies",done:"{n}/24 réussies",editHint:"Touche une case pour écrire un objectif, ou choisis une idée plus bas.",trackHint:"Touche une case quand tu l'as réussie. 5 alignées = BINGO.",toTrack:"C'est fait ! Je commence",toEdit:"Modifier mes objectifs",share:"Partager ma carte",shareNow:"Partager",install:"Installer l'app",ideas:"Besoin d'idées ? Touche pour ajouter",surprise:"Remplis le reste pour moi",shuffle:"Mélanger",theme:"Couleur",clear:"Recommencer",clearAgain:"Touche encore pour tout effacer",footer:"Gratuit, sans inscription. Ta carte reste sur ton téléphone.",cellTitle:"Ton objectif",cellPh:"ex. Lire 12 livres",saveBtn:"Enregistrer",remove:"Vider la case",cancel:"Annuler",story:"Story",post:"Post",save:"Enregistrer l'image",link:"Copier le lien",close:"Fermer",copied:"Lien copié. Envoie-le à un ami !",saved:"Image enregistrée",full:"Ta carte est pleine",needMore:"Remplis d'abord les 24 cases (encore {n})",bingo:"BINGO !",bingoN:"{n} BINGO",free:"Être fier(e) de moi",goalsOf:"Les objectifs de {name}",myGoals:"Mes objectifs 2027",makeYours:"Crée la tienne",shareText:"Mon bingo d'objectifs 2027. Crée le tien en 60 secondes :",friendTitle:"{name} a partagé son Bingo 2027",friendMine:"Créer ma carte",friendBack:"Revenir à ma carte",year:"2027",vCard:"Carte",vList:"Liste",listTitle:"Mes objectifs, étape par étape",listSum:"{d}/24 réussis · {s} étapes cochées",listEmpty:"Remplis d'abord ta carte, puis planifie chaque objectif ici.",steps:"{a}/{b} étapes",addStep:"Ajouter",stepPh:"Ajoute une étape, ex. acheter des baskets",month:"Mois visé",noMonth:"N'importe quand",checkins:"Ajouter un rappel chaque mois à mon agenda",icsDone:"Fichier agenda enregistré. Ouvre-le pour ajouter les rappels.",autoDone:"Toutes les étapes faites. Objectif coché !",goalsDone:"{n} objectifs",bingoLines:"{n} lignes BINGO",
 cats:{health:"Santé",money:"Argent",growth:"Évolution",fun:"Loisirs & voyages",people:"Proches",calm:"Foi & sérénité"}},
-ar:{hero:"حوّل أهدافك لسنة 2027 إلى لعبة",heroSub:"املأ 24 خانة، انشر بطاقتك، وأشّر على أهدافك طوال السنة. 5 في صف واحد: بينغو!",namePh:"اسمك",filled:"{n}/24 مملوءة",done:"{n}/24 منجزة",editHint:"اضغط على خانة لتكتب هدفًا، أو اختر من الأفكار في الأسفل.",trackHint:"اضغط على الخانة عندما تحقق الهدف. 5 في صف = بينغو.",toTrack:"انتهيت! ابدأ المتابعة",toEdit:"تعديل أهدافي",share:"شارك بطاقتي",shareNow:"مشاركة",install:"ثبّت التطبيق",ideas:"تحتاج أفكارًا؟ اضغط للإضافة",surprise:"املأ الباقي عني",shuffle:"خلط",theme:"اللون",clear:"ابدأ من جديد",clearAgain:"اضغط مرة أخرى لمسح كل شيء",footer:"مجاني وبدون تسجيل. بطاقتك تبقى على هاتفك.",cellTitle:"هدفك",cellPh:"مثلًا: قراءة 12 كتابًا",saveBtn:"حفظ",remove:"إفراغ الخانة",cancel:"إلغاء",story:"ستوري",post:"منشور",save:"حفظ الصورة",link:"نسخ الرابط",close:"إغلاق",copied:"تم نسخ الرابط. أرسله لصديق!",saved:"تم حفظ الصورة",full:"بطاقتك ممتلئة",needMore:"املأ الخانات الـ24 أولًا (بقي {n})",bingo:"بينغو!",bingoN:"{n} بينغو",free:"أن أكون فخورًا بنفسي",goalsOf:"أهداف {name}",myGoals:"أهدافي لسنة 2027",makeYours:"اصنع بطاقتك",shareText:"بطاقة أهدافي لسنة 2027. اصنع بطاقتك في 60 ثانية:",friendTitle:"{name} شارك بطاقة بينغو 2027",friendMine:"اصنع بطاقتي",friendBack:"العودة إلى بطاقتي",year:"2027",vCard:"البطاقة",vList:"القائمة",vPledge:"الرهان",listTitle:"أهدافي خطوة بخطوة",listSum:"{d}/24 منجزة · {s} خطوات مُنجزة",listEmpty:"املأ بطاقتك أولًا، ثم خطّط لكل هدف هنا.",steps:"{a}/{b} خطوات",addStep:"إضافة",stepPh:"أضف خطوة، مثلًا: شراء حذاء رياضي",month:"الشهر المستهدف",noMonth:"في أي وقت",checkins:"أضف تذكيرًا شهريًا إلى تقويمي",icsDone:"تم حفظ ملف التقويم. افتحه لإضافة التذكيرات.",autoDone:"أنجزت كل الخطوات. تم تحقيق الهدف!",plTitle:"ضع شيئًا على المحك",plWhy:"الهدف الذي عليه رهان يصعب التخلي عنه. اختر مبلغًا وحَكَمًا. إذا حققت هدفك تحتفظ بالمبلغ، وإذا لم تحققه يذهب المال حيث اخترت. التطبيق لا يأخذ أموالك أبدًا: حَكَمُك هو من يحاسبك.",plStake:"مبلغ الرهان",plTarget:"هدفي قبل 31 ديسمبر 2027",tBingo:"خط بينغو واحد على الأقل",tHalf:"12 هدفًا من 24",tAll:"كل الأهداف الـ24",plTo:"إذا لم أحققه، يذهب المال إلى",toCharity:"جمعية خيرية أو قضية",toRef:"حَكَمي",plCause:"أي جمعية أو قضية؟",plCausePh:"مثلًا: بنك الطعام، دار الأيتام، المسجد",plRef:"حَكَمي",plRefPh:"صديق سيتابعني",plSign:"وقّع رهاني",plNeedCard:"املأ الخانات الـ24 أولًا",plNeed:"أضف اسمك والمبلغ والحَكَم",plOn:"على المحك",plProg:"{a}/{b} نحو هدفي",plLeft:"بقي {n} يومًا",plShare:"أرسل إلى حَكَمي",plBreak:"إلغاء الرهان",plBreakAgain:"اضغط مرة أخرى لإلغاء رهانك",plWon:"نجحت! تحتفظ بـ{x}.",plLost:"حان وقت الدفع: {x} إلى {to}.",plImgTitle:"رهاني لسنة 2027",plLine1:"وضعت {x} على المحك.",plLine2:"إذا لم أحقق {t} قبل 31 ديسمبر 2027،",plLine3:"يذهب المبلغ إلى {to}.",plRefLine:"الحَكَم: {r}",plRefereeView:"{name} اختارك حَكَمًا",plRefereeSub:"تابِعه في أول كل شهر. ولا تتساهل معه.",plShareText:"راهنت بـ{x} على أهدافي لسنة 2027. أنت حَكَمي:",tShortBingo:"خط بينغو واحد",tShortHalf:"12 هدفًا",tShortAll:"كل الأهداف الـ24",refWord:"حَكَمي",goalsDone:"{n} أهداف",bingoLines:"{n} خطوط بينغو",
+ar:{vPlus:"بلس",plusTitle:"بينغو 2027 بلس",plusSub:"أدوات إضافية لتحقق أهدافك فعلًا.",fFree:"مجاني",fPlus:"بلس",f1:"بطاقة البينغو والأفكار والمتابعة",f2:"المشاركة في الستوري وإرسالها للأصدقاء",f3:"قائمة الأهداف مع الخطوات والشهر المستهدف",f4:"تذكير شهري في تقويمك",f5:"كل الألوان الستة (لونان في المجاني)",f6:"صور بدون سطر «اصنع بطاقتك»",plusFree:"بلس مجاني خلال فترة الإطلاق. استمتع بكل الميزات!",plusBuy:"احصل على بلس · {p}",plusHave:"لديك بلس. شكرًا لك!",noMark:"إخفاء سطر «اصنع بطاقتك» من صوري",plusOnly:"هذه ميزة في بلس",plusLocked:"قائمة الأهداف جزء من بلس.",seePlus:"اطّلع على بلس",hero:"حوّل أهدافك لسنة 2027 إلى لعبة",heroSub:"املأ 24 خانة، انشر بطاقتك، وأشّر على أهدافك طوال السنة. 5 في صف واحد: بينغو!",namePh:"اسمك",filled:"{n}/24 مملوءة",done:"{n}/24 منجزة",editHint:"اضغط على خانة لتكتب هدفًا، أو اختر من الأفكار في الأسفل.",trackHint:"اضغط على الخانة عندما تحقق الهدف. 5 في صف = بينغو.",toTrack:"انتهيت! ابدأ المتابعة",toEdit:"تعديل أهدافي",share:"شارك بطاقتي",shareNow:"مشاركة",install:"ثبّت التطبيق",ideas:"تحتاج أفكارًا؟ اضغط للإضافة",surprise:"املأ الباقي عني",shuffle:"خلط",theme:"اللون",clear:"ابدأ من جديد",clearAgain:"اضغط مرة أخرى لمسح كل شيء",footer:"مجاني وبدون تسجيل. بطاقتك تبقى على هاتفك.",cellTitle:"هدفك",cellPh:"مثلًا: قراءة 12 كتابًا",saveBtn:"حفظ",remove:"إفراغ الخانة",cancel:"إلغاء",story:"ستوري",post:"منشور",save:"حفظ الصورة",link:"نسخ الرابط",close:"إغلاق",copied:"تم نسخ الرابط. أرسله لصديق!",saved:"تم حفظ الصورة",full:"بطاقتك ممتلئة",needMore:"املأ الخانات الـ24 أولًا (بقي {n})",bingo:"بينغو!",bingoN:"{n} بينغو",free:"أن أكون فخورًا بنفسي",goalsOf:"أهداف {name}",myGoals:"أهدافي لسنة 2027",makeYours:"اصنع بطاقتك",shareText:"بطاقة أهدافي لسنة 2027. اصنع بطاقتك في 60 ثانية:",friendTitle:"{name} شارك بطاقة بينغو 2027",friendMine:"اصنع بطاقتي",friendBack:"العودة إلى بطاقتي",year:"2027",vCard:"البطاقة",vList:"القائمة",listTitle:"أهدافي خطوة بخطوة",listSum:"{d}/24 منجزة · {s} خطوات مُنجزة",listEmpty:"املأ بطاقتك أولًا، ثم خطّط لكل هدف هنا.",steps:"{a}/{b} خطوات",addStep:"إضافة",stepPh:"أضف خطوة، مثلًا: شراء حذاء رياضي",month:"الشهر المستهدف",noMonth:"في أي وقت",checkins:"أضف تذكيرًا شهريًا إلى تقويمي",icsDone:"تم حفظ ملف التقويم. افتحه لإضافة التذكيرات.",autoDone:"أنجزت كل الخطوات. تم تحقيق الهدف!",goalsDone:"{n} أهداف",bingoLines:"{n} خطوط بينغو",
 cats:{health:"الصحة",money:"المال",growth:"التطور",fun:"الترفيه والسفر",people:"العائلة والأصدقاء",calm:"الإيمان والهدوء"}}};
 
 const IDEAS={
@@ -309,7 +305,7 @@ const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const isAr=s=>/[\u0600-\u06FF]/.test(s);
 const shuffleArr=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function guessLang(){const l=(navigator.language||"en").slice(0,2);return T[l]?l:"en"}
-function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0,meta:Array.from({length:25},()=>({steps:[],m:0})),pledge:null,view:"card"}}
+function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0,meta:Array.from({length:25},()=>({steps:[],m:0})),plus:false,noMark:false,view:"card"}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.cells)||S.cells.length!==25)S=blank();
@@ -378,7 +374,7 @@ function fitCells(){
   });
 }
 addEventListener("resize",()=>requestAnimationFrame(fitCells));
-function renderAll(){applyTheme();applyLang();$("name").value=S.name;renderGrid();renderCats();renderThemes();if(typeof renderList==="function"){renderList();renderPledge()}}
+function renderAll(){applyTheme();applyLang();$("name").value=S.name;renderGrid();renderCats();renderThemes();if(typeof renderList==="function"){renderList();renderPlus()}}
 
 /* ideas */
 let cat="health";
@@ -413,9 +409,9 @@ $("shuffleBtn").addEventListener("click",()=>{
 /* themes */
 function renderThemes(){
   const box=$("themes");box.textContent="";
-  Object.entries(THEMES).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.dataset.t=k;b.style.background=`linear-gradient(135deg,${v.bg} 50%,${v.accent} 50%)`;b.setAttribute("aria-label",k);b.classList.toggle("on",k===S.theme);box.appendChild(b)});
+  Object.entries(THEMES).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.dataset.t=k;b.style.background=`linear-gradient(135deg,${v.bg} 50%,${v.accent} 50%)`;b.setAttribute("aria-label",k);b.classList.toggle("on",k===S.theme);if(!FREE_THEMES.includes(k)&&!isPlus())b.classList.add("lock");box.appendChild(b)});
 }
-$("themes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.theme=b.dataset.t;save();applyTheme();renderThemes()});
+$("themes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!FREE_THEMES.includes(b.dataset.t)&&!isPlus()){goPlus();return}S.theme=b.dataset.t;save();applyTheme();renderThemes()});
 
 /* language */
 document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -453,26 +449,27 @@ $("clearBtn").addEventListener("click",()=>{
   if(Date.now()-clearArm>3000){clearArm=Date.now();toast(t().clearAgain);return}
   const keep={lang:S.lang,theme:S.theme,name:S.name,view:"card"};S=Object.assign(blank(),keep);S.cells[12]=t().free;save();renderAll();setView("card");toast("✓")});
 
-/* ---------- v2: list, steps, pledge ---------- */
+/* ---------- v2: list and steps ---------- */
+delete S.pledge;
 if(!Array.isArray(S.meta)||S.meta.length!==25)S.meta=Array.from({length:25},()=>({steps:[],m:0}));
-let view=["card","list","pledge"].includes(S.view)?S.view:"card";
+const CONFIG={payLink:"",price:"29 MAD"}; /* put the payment link here when payments are ready */
+let view=["card","list","plus"].includes(S.view)?S.view:"card";
 function setView(v){
   view=v;S.view=v;save();
   document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.setAttribute("aria-selected",b.dataset.v===v)});
   $("board").classList.toggle("hide",v!=="card");$("mainActions").classList.toggle("hide",v!=="card");
   $("editPanel").classList.toggle("hide",v!=="card"||S.mode==="track");
-  $("listView").classList.toggle("hide",v!=="list");$("pledgeView").classList.toggle("hide",v!=="pledge");
-  if(v==="list")renderList();if(v==="pledge")renderPledge();if(v==="card")requestAnimationFrame(fitCells);
+  $("listView").classList.toggle("hide",v!=="list");$("plusView").classList.toggle("hide",v!=="plus");
+  if(v==="list")renderList();if(v==="plus")renderPlus();if(v==="card")requestAnimationFrame(fitCells);
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 
 function toggleDone(i){
   if(i===12||!S.cells[i].trim())return;
-  const before=winLines(S).length,wasMet=pledgeMet();S.done[i]=!S.done[i];save();renderGrid();renderList();renderPledge();
+  const before=winLines(S).length;S.done[i]=!S.done[i];save();renderGrid();renderList();
   const after=winLines(S).length;
   if(after>before){celebrate();toast(t().bingo+" "+fmt(t().bingoN,{n:after}))}
   else if(S.done[i]&&navigator.vibrate)navigator.vibrate(30);
-  if(S.pledge&&!wasMet&&pledgeMet()){celebrate();setTimeout(()=>toast(fmt(t().plWon,{x:iso(stakeTxt(S.pledge))})),900)}
   if(doneCount(S)===24){celebrate();celebrate()}
 }
 
@@ -483,6 +480,8 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function renderList(){
   if(!$("goals"))return;
   const L=t(),box=$("goals");box.textContent="";
+  $("icsBtn").classList.toggle("hide",!isPlus());
+  if(!isPlus()){const d=el("div","locked");d.append(el("p","why",L.plusLocked));const b=el("button","pri",L.seePlus);b.type="button";b.onclick=()=>setView("plus");d.append(b);box.append(d);$("lsum").textContent="";return}
   const idx=[...Array(25).keys()].filter(i=>i!==12&&S.cells[i].trim());
   const stepsDone=S.meta.reduce((n,m)=>n+m.steps.filter(x=>x.d).length,0);
   $("lsum").textContent=fmt(L.listSum,{d:doneCount(S),s:stepsDone});
@@ -545,94 +544,22 @@ $("icsBtn").addEventListener("click",()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(icsBlob);a.download="bingo-2027-check-ins.ics";document.body.appendChild(a);a.click();a.remove();toast(t().icsDone);
 });
 
-/* pledge */
-const DEADLINE=new Date(2027,11,31,23,59,59);
-const stakeTxt=p=>`${p.s} ${p.c}`;
-const iso=x=>"\u2066"+x+"\u2069";
-const bestLine=st=>Math.max(...LINES.map(l=>l.filter(i=>st.done[i]).length));
-function pledgeProg(st,p){if(p.g==="bingo")return {a:Math.min(5,bestLine(st)),b:5};return {a:doneCount(st),b:p.g==="all"?24:12}}
-function pledgeMet(st=S,p=S.pledge){if(!p)return false;const pr=pledgeProg(st,p);return pr.a>=pr.b}
-const targetShort=(p,L)=>p.g==="bingo"?L.tShortBingo:p.g==="all"?L.tShortAll:L.tShortHalf;
-const toTxt=(p,L)=>p.to==="ref"?(p.r||L.refWord):(p.ca||L.toCharity);
-function renderPledge(){
-  if(!$("plForm"))return;
-  const L=t(),p=S.pledge;
-  $("plForm").classList.toggle("hide",!!p);$("plStatus").classList.toggle("hide",!p);
-  $("plCauseBox").classList.toggle("hide",$("plTo").value==="ref");
-  if(!p)return;
-  const pr=pledgeProg(S,p),days=Math.max(0,Math.ceil((DEADLINE-new Date())/864e5));
-  $("plAmt").textContent=stakeTxt(p);
-  $("plProg").textContent=fmt(L.plProg,{a:pr.a,b:pr.b});
-  $("plBar").style.width=Math.min(100,pr.a/pr.b*100)+"%";
-  $("plLeft").textContent=fmt(L.plLeft,{n:days});
-  $("plRule").textContent=fmt(L.plLine2,{t:targetShort(p,L)})+" "+fmt(L.plLine3,{to:toTxt(p,L)})+" · "+fmt(L.plRefLine,{r:p.r});
-  const met=pledgeMet(),over=new Date()>DEADLINE;
-  $("plResult").classList.toggle("hide",!met&&!over);
-  $("plResult").textContent=met?fmt(L.plWon,{x:iso(stakeTxt(p))}):over?fmt(L.plLost,{x:iso(stakeTxt(p)),to:toTxt(p,L)}):"";
+/* ---------- Plus ---------- */
+const FREE_THEMES=["sunset","matcha"];
+const isPlus=()=>!CONFIG.payLink||S.plus===true;
+function renderPlus(){
+  if(!$("plusView"))return;
+  const L=t(),rows=[["f1",1],["f2",1],["f3",0],["f4",0],["f5",0],["f6",0]];
+  $("cmpBody").innerHTML="";
+  rows.forEach(([k,free])=>{const tr=document.createElement("tr");const a=el("td",null,L[k]),b=el("td",free?"yes":"no",free?"✓":"–"),c=el("td","yes","✓");tr.append(a,b,c);$("cmpBody").append(tr)});
+  const cta=$("plusCta");cta.textContent="";
+  if(!CONFIG.payLink)cta.append(el("div","pbadge",L.plusFree));
+  else if(S.plus)cta.append(el("div","pbadge",L.plusHave));
+  else{const a=el("a","buy",fmt(L.plusBuy,{p:CONFIG.price}));a.href=CONFIG.payLink;a.target="_blank";a.rel="noopener";cta.append(a)}
+  $("noMarkRow").classList.toggle("hide",!isPlus());$("noMarkChk").checked=!!S.noMark;
 }
-$("plTo").addEventListener("change",renderPledge);
-$("plSign").addEventListener("click",()=>{
-  const L=t(),left=24-filledCount(S);
-  if(left>0){toast(L.plNeedCard);setTimeout(()=>setView("card"),700);return}
-  const s=Math.round(+$("plStake").value),r=$("plRef").value.trim();
-  if(!(s>0)||!r){toast(L.plNeed);(!(s>0)?$("plStake"):$("plRef")).focus();return}
-  S.pledge={s,c:$("plCur").value,g:$("plTarget").value,to:$("plTo").value,ca:$("plCause").value.trim().slice(0,40),r:r.slice(0,24),at:Date.now()};
-  if(S.mode!=="track")S.mode="track";
-  save();renderGrid();renderPledge();celebrate();openShare("pledge");
-});
-let breakArm=0;
-$("plBreakBtn").addEventListener("click",()=>{if(Date.now()-breakArm>3000){breakArm=Date.now();toast(t().plBreakAgain);return}S.pledge=null;save();renderPledge()});
-$("plShareBtn").addEventListener("click",()=>openShare("pledge"));
-function pledgeLink(){const d=S.done.reduce((m,v,i)=>v?m|(1<<i):m,0),p=S.pledge;
-  return siteUrl()+"#p="+enc({n:S.name.slice(0,24),t:S.theme,l:S.lang,c:S.cells.map(x=>x.slice(0,60)),d,p:{s:p.s,c:p.c,g:p.g,to:p.to,ca:p.ca,r:p.r}})}
-
-async function drawPledge(st,p,format){
-  const th=THEMES[st.theme]||THEMES.sunset,L=T[st.lang]||T.en,ar=st.lang==="ar";
-  const W=1080,H=format==="story"?1920:1350,story=format==="story",cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
-  const latin="Fredoka, system-ui, sans-serif",arab="Cairo, system-ui, sans-serif",UI=ar?arab:latin,BW=ar?800:700;
-  try{await Promise.all(["700 60px Fredoka","500 40px Fredoka","800 60px Cairo","600 40px Cairo"].map(f=>document.fonts.load(f)))}catch(e){}
-  ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);
-  ctx.textAlign="center";ctx.direction=ar?"rtl":"ltr";ctx.fillStyle="#ffffff";
-  let y=story?190:110;
-  ctx.font=`${BW} ${story?84:66}px ${UI}`;ctx.fillText(L.plImgTitle,W/2,y,W-100);
-  y+=story?80:62;ctx.font=`${ar?600:500} ${story?44:36}px ${UI}`;ctx.globalAlpha=.92;ctx.fillText(st.name.trim()||"",W/2,y,W-120);ctx.globalAlpha=1;
-  // paper, sized to its content
-  const px=70,pw=W-140,py=y+(story?60:40);
-  const lines=[fmt(L.plLine1,{x:iso(stakeTxt(p))}),fmt(L.plLine2,{t:targetShort(p,L)}),fmt(L.plLine3,{to:toTxt(p,L)})];
-  const bodyFs=story?42:34,ls=story?58:46;ctx.font=`${ar?600:500} ${bodyFs}px ${UI}`;
-  const wrapped=lines.flatMap(l=>wrapText(ctx,l,pw-110));
-  const ms=story?78:56,mg=story?10:8,gw=5*ms+4*mg;
-  const ph=(story?170:130)+(story?90:70)+wrapped.length*ls+(story?30:16)+gw+(story?80:56)+(story?70:54)+(story?70:44);
-  ctx.save();ctx.shadowColor="rgba(0,0,0,.2)";ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle=th.card;rr(ctx,px,py,pw,ph,44);ctx.fill();ctx.restore();
-  let cy=py+(story?170:130);
-  ctx.fillStyle=th.mark;ctx.direction="ltr";ctx.font=`700 ${story?150:120}px ${latin}`;ctx.fillText(stakeTxt(p),W/2,cy,pw-80);
-  ctx.direction=ar?"rtl":"ltr";ctx.fillStyle=th.ink;
-  cy+=story?90:70;
-  ctx.font=`${ar?600:500} ${bodyFs}px ${UI}`;
-  wrapped.forEach(w=>{ctx.fillText(w,W/2,cy);cy+=ls});
-  // mini card
-  cy+=story?30:16;const gx=(W-gw)/2;
-  for(let i=0;i<25;i++){const r=Math.floor(i/5),c=i%5,x=gx+c*(ms+mg),yy=cy+r*(ms+mg);
-    ctx.fillStyle=i===12?th.accent:st.done[i]?th.mark:th.bg;ctx.globalAlpha=i===12||st.done[i]?1:.18;rr(ctx,x,yy,ms,ms,14);ctx.fill();ctx.globalAlpha=1}
-  cy+=gw+(story?80:56);
-  const pr=pledgeProg(st,p);ctx.font=`${BW} ${story?50:40}px ${UI}`;ctx.fillStyle=th.ink;ctx.fillText(fmt(L.plProg,{a:pr.a,b:pr.b}),W/2,cy,pw-80);
-  cy+=story?70:54;ctx.font=`${ar?600:500} ${story?40:32}px ${UI}`;ctx.fillStyle=th.sub;ctx.fillText(fmt(L.plRefLine,{r:p.r}),W/2,cy,pw-80);
-  ctx.fillStyle="#ffffff";ctx.font=`${ar?600:500} ${story?38:32}px ${UI}`;ctx.fillText(L.makeYours+": "+siteShort(),W/2,H-(story?110:44));
-  return cv;
-}
-function showReferee(o){
-  const st={lang:T[o.l]?o.l:"en",theme:THEMES[o.t]?o.t:"sunset",name:String(o.n||"").slice(0,24),cells:Array.from({length:25},(_,i)=>String((o.c||[])[i]||"").slice(0,60)),done:Array.from({length:25},(_,i)=>!!((+o.d||0)&(1<<i))||i===12)};
-  const q=o.p||{},p={s:Math.max(0,Math.round(+q.s||0)),c:String(q.c||"").slice(0,4),g:["bingo","half","all"].includes(q.g)?q.g:"half",to:q.to==="ref"?"ref":"charity",ca:String(q.ca||"").slice(0,40),r:String(q.r||"").slice(0,24)};
-  const box=el("section","friend");box.id="friendBox";
-  box.append(el("p",null,fmt(t().plRefereeView,{name:st.name||"🙂"})));box.firstChild.style.fontWeight="700";
-  box.append(el("p","why",t().plRefereeSub));
-  const img=document.createElement("img");img.alt="";img.style.cssText="width:100%;border-radius:14px;display:block;margin:10px 0 12px";box.append(img);
-  const img2=document.createElement("img");img2.alt="";img2.style.cssText="width:100%;border-radius:14px;display:block;margin:0 0 12px";box.append(img2);
-  const mine=el("button","pri",t().friendMine);mine.onclick=()=>{box.remove();history.replaceState(null,"",location.pathname);setView("card");$("board").scrollIntoView({behavior:"smooth"})};
-  box.append(mine);document.querySelector("main").prepend(box);
-  drawPledge(st,p,"post").then(cv=>img.src=cv.toDataURL("image/png"));
-  drawCard(st,"post").then(cv=>img2.src=cv.toDataURL("image/png"));
-}
+$("noMarkChk").addEventListener("change",e=>{S.noMark=e.target.checked;save()});
+function goPlus(){toast(t().plusOnly);setView("plus")}
 
 /* ---------- picture of the card ---------- */
 function wrapText(ctx,text,maxW){
@@ -695,19 +622,19 @@ async function drawCard(st,format){
   const fy=cardY+cardH+(story?110:78);
   if(dc){ctx.font=`${ar?800:700} ${story?54:42}px ${UI}`;ctx.fillText(fmt(L.done,{n:dc})+(bc?"  ·  "+fmt(L.bingoN,{n:bc}):""),W/2,fy)}
   ctx.font=`${ar?600:500} ${story?38:32}px ${UI}`;ctx.globalAlpha=.95;
-  ctx.fillText(L.makeYours+": "+siteShort(),W/2,H-(story?110:44));ctx.globalAlpha=1;
+  if(!(st===S&&S.noMark&&isPlus()))ctx.fillText(L.makeYours+": "+siteShort(),W/2,H-(story?110:44));ctx.globalAlpha=1;
   return cv;
 }
 
 /* ---------- share ---------- */
-let fmtSel="story",lastBlob=null,shareKind="card";
+let fmtSel="story",lastBlob=null;
 async function refreshShot(){
-  const cv=shareKind==="pledge"&&S.pledge?await drawPledge(S,S.pledge,fmtSel):await drawCard(S,fmtSel);
+  const cv=await drawCard(S,fmtSel);
   lastBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
   const img=$("shot");if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(lastBlob);
 }
-async function openShare(kind){shareKind=kind;$("ssTitle").textContent=kind==="pledge"?t().plShare:t().share;$("shareSheet").classList.remove("hide");await refreshShot()}
-$("shareBtn").addEventListener("click",()=>{if(!S.name.trim()){$("name").focus()}openShare("card")});
+async function openShare(){$("ssTitle").textContent=t().share;$("shareSheet").classList.remove("hide");await refreshShot()}
+$("shareBtn").addEventListener("click",()=>{if(!S.name.trim()){$("name").focus()}openShare()});
 function closeShare(){$("shareSheet").classList.add("hide")}
 $("ssClose").addEventListener("click",closeShare);
 $("shareSheet").addEventListener("click",e=>{if(e.target.id==="shareSheet")closeShare()});
@@ -716,7 +643,7 @@ async function saveImg(){if(!lastBlob)return;if(NATIVE){try{await nativeShare(la
 $("doSave").addEventListener("click",saveImg);
 $("doShare").addEventListener("click",async()=>{
   if(!lastBlob)await refreshShot();
-  const pl=shareKind==="pledge"&&S.pledge,file=new File([lastBlob],pl?`bingo-2027-pledge.png`:`bingo-2027.png`,{type:"image/png"}),link=pl?pledgeLink():cardLink(),text=(pl?fmt(t().plShareText,{x:iso(stakeTxt(S.pledge))}):t().shareText)+" "+link;
+  const file=new File([lastBlob],"bingo-2027.png",{type:"image/png"}),link=cardLink(),text=t().shareText+" "+link;
   try{
     if(NATIVE){await nativeShare(lastBlob,file.name,text);return}
     if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text});
@@ -724,7 +651,7 @@ $("doShare").addEventListener("click",async()=>{
     else{saveImg();await copyLink()}
   }catch(e){if(e&&e.name!=="AbortError"){saveImg()}}
 });
-async function copyLink(){const pl=shareKind==="pledge"&&S.pledge,link=pl?pledgeLink():cardLink();try{await navigator.clipboard.writeText((pl?fmt(t().plShareText,{x:iso(stakeTxt(S.pledge))}):t().shareText)+" "+link);toast(t().copied)}catch(e){prompt("",link)}}
+async function copyLink(){const link=cardLink();try{await navigator.clipboard.writeText(t().shareText+" "+link);toast(t().copied)}catch(e){prompt("",link)}}
 $("doLink").addEventListener("click",copyLink);
 
 /* ---------- a friend's card from a link ---------- */
@@ -740,7 +667,7 @@ function showFriend(o){
   document.querySelector("main").prepend(box);
   drawCard(st,"post").then(cv=>img.src=cv.toDataURL("image/png"));
 }
-function readHash(){const m=location.hash.match(/#([cp])=([\w-]+)/);if(!m)return;try{const o=dec(m[2]);m[1]==="p"?showReferee(o):showFriend(o)}catch(e){}}
+function readHash(){const m=location.hash.match(/#[cp]=([\w-]+)/);if(!m)return;try{showFriend(dec(m[1]))}catch(e){}}
 
 /* ---------- confetti ---------- */
 function celebrate(){
