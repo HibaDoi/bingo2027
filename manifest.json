@@ -1,0 +1,14 @@
+{
+  "name": "Bingo 2027",
+  "short_name": "Bingo 2027",
+  "description": "Turn your 2027 goals into a bingo card. Share it, tick goals all year.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff6b4a",
+  "theme_color": "#ff6b4a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

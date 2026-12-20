@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bingo 2027: your goals card</title>
+<meta name="description" content="Turn your 2027 goals into a bingo card in 60 seconds. Post it to your Story, tick goals all year. English, Français, العربية.">
+<meta property="og:title" content="Bingo 2027: turn your goals into a game">
+<meta property="og:description" content="Fill 24 squares, post your card, get 5 in a row. Make yours in 60 seconds.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="theme-color" content="#ff6b4a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bingo 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ff6b4a;--card:#fff4e6;--cell:#ffffff;--ink:#2b1a12;--accent:#ffd23f;--mark:#ff6b4a;--sub:#8a5a44}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+:lang(ar) body,body.ar{font-family:Cairo,system-ui,sans-serif}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 0 4px;color:#fff}
+.logo{font-weight:700;font-size:20px;letter-spacing:.3px}
+.langs{display:flex;gap:4px;background:rgba(0,0,0,.15);border-radius:99px;padding:3px}
+.langs button{min-height:34px;padding:0 12px;border-radius:99px;background:transparent;color:#fff;font-size:14px}
+.langs button.on{background:#fff;color:var(--ink)}
+.hero{color:#fff;padding:18px 0 8px}
+.hero h1{font-size:clamp(34px,9vw,48px);line-height:1.02;margin:0 0 10px}
+.hero p{margin:0;font-size:17px;opacity:.95;max-width:30em}
+</style>
+<div class="wrap">
+  <div class="top">
+    <span class="logo">Bingo 2027</span>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="ar">ع</button>
+    </div>
+  </div>
+  <header class="hero" id="hero">
+    <h1 data-i="hero">Turn your 2027 goals into a game</h1>
+    <p data-i="heroSub">Fill 24 squares, post your card, and tick goals all year. Get 5 in a row: BINGO.</p>
+  </header>
+</div>
+
+<style>
+.board{background:var(--card);border-radius:26px;padding:16px 12px 14px;margin:10px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 8px}
+.bhead input{border:0;background:transparent;font-weight:700;font-size:20px;padding:4px 0;flex:1;border-bottom:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:0}
+.bhead input::placeholder{color:var(--sub);opacity:.7}
+.count{font-size:14px;color:var(--sub);white-space:nowrap}
+.letters,.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.letters{direction:ltr;text-align:center;font-weight:700;font-size:22px;color:var(--mark);padding-bottom:6px}
+.grid{direction:ltr}
+.cell{position:relative;aspect-ratio:1;background:var(--cell);border-radius:12px;padding:4px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.12;font-weight:500;overflow:hidden;color:var(--ink);min-height:0;border:2px solid transparent;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.cell.empty{color:var(--sub);font-size:22px;font-weight:500;border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);background:transparent}
+.cell.free{background:var(--accent)}
+.cell.done{background:var(--mark);color:#fff;font-weight:700;padding-top:20px;animation:stamp .3s ease-out}
+.cell.done::after{content:"✓";position:absolute;top:3px;inset-inline-end:3px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--mark);font-size:12px;line-height:18px;font-weight:700}
+.cell.free.done{background:var(--accent);color:var(--ink)}
+.cell.free.done::after{display:none}
+.cell.win{border-color:var(--mark)}
+.cell[dir=rtl]{direction:rtl}
+@keyframes stamp{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.hint{font-size:14px;color:var(--sub);text-align:center;margin:10px 0 0}
+</style>
+<main class="wrap">
+  <section class="board" id="board">
+    <div class="bhead">
+      <input id="name" maxlength="24" autocomplete="off" data-ph="namePh" placeholder="Your name" aria-label="Your name">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+<style>
+.actions{display:grid;gap:10px;margin:16px 0}
+.big{background:var(--ink);color:var(--card);min-height:56px;font-size:18px;border-radius:18px}
+.soft{background:rgba(0,0,0,.2);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>button{flex:1 1 140px}
+.panel{background:var(--card);border-radius:22px;padding:14px;margin:0 0 16px}
+.panel h2{font-size:18px;margin:0 0 10px}
+.themes{display:flex;gap:10px;flex-wrap:wrap}
+.themes button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid transparent}
+.themes button.on{border-color:var(--ink)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.cats button{flex:none;min-height:38px;border-radius:99px;background:transparent;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);font-size:14px;padding:0 14px;color:var(--ink)}
+.cats button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ideas button{min-height:40px;border-radius:12px;background:var(--cell);color:var(--ink);font-weight:500;font-size:14.5px;padding:6px 12px;text-align:start;line-height:1.2}
+.ideas button.used{opacity:.35;text-decoration:line-through}
+.ghost{background:transparent;color:var(--ink);border:2px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+footer{color:#fff;opacity:.9;text-align:center;font-size:14px;padding:6px 0 calc(30px + env(safe-area-inset-bottom))}
+footer a{color:#fff}
+</style>
+  <div class="actions" id="mainActions">
+    <button class="big" id="shareBtn" data-i="share">Share my card</button>
+    <div class="row">
+      <button class="soft" id="modeBtn"></button>
+      <button class="soft" id="installBtn" data-i="install" hidden>Install app</button>
+    </div>
+  </div>
+
+  <section class="panel" id="editPanel">
+    <h2 data-i="ideas">Need ideas? Tap to add</h2>
+    <div class="cats" id="cats" role="tablist"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="surpriseBtn" data-i="surprise">Fill the rest for me</button>
+      <button class="ghost" id="shuffleBtn" data-i="shuffle">Shuffle</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="theme">Colour</h2>
+    <div class="themes" id="themes"></div>
+    <div class="row" style="margin-top:14px"><button class="ghost" id="clearBtn" data-i="clear">Start over</button></div>
+  </section>
+</main>
+<footer class="wrap"><span data-i="footer">Free, no sign-up. Your card stays on your phone.</span></footer>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:end center;z-index:20}
+.sheet{background:var(--card);color:var(--ink);width:min(560px,100%);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:94vh;overflow:auto}
+.sheet h2{margin:0;font-size:21px}
+.sheet textarea{width:100%;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:14px;padding:12px;background:var(--cell);resize:none;font-size:18px}
+.sheet .row>button{flex:1 1 100px}
+.pri{background:var(--ink);color:var(--card)}
+.preview{display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:16px;padding:10px}
+.preview img{max-width:100%;max-height:52vh;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.seg{display:flex;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:38px;background:transparent;border-radius:10px;font-size:15px;color:var(--ink)}
+.seg button.on{background:var(--cell)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:14px;padding:12px 18px;z-index:40;font-weight:500;max-width:calc(100% - 32px);text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.friend{background:var(--card);border-radius:22px;padding:14px;margin:12px 0}
+.friend p{margin:0 0 10px}
+</style>
+<div id="cellSheet" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+  <form class="sheet" id="cellForm">
+    <h2 id="csTitle" data-i="cellTitle">Your goal</h2>
+    <textarea id="cellText" rows="2" maxlength="60" data-ph="cellPh" placeholder="e.g. Read 12 books"></textarea>
+    <div class="row">
+      <button class="pri" type="submit" data-i="saveBtn">Save</button>
+      <button class="ghost" type="button" id="cellClear" data-i="remove">Clear square</button>
+      <button class="ghost" type="button" id="cellCancel" data-i="cancel">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<div id="shareSheet" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="ssTitle">
+  <div class="sheet">
+    <h2 id="ssTitle" data-i="share">Share my card</h2>
+    <div class="seg" role="group"><button data-fmt="story" class="on" data-i="story">Story</button><button data-fmt="post" data-i="post">Post</button></div>
+    <div class="preview"><img id="shot" alt=""></div>
+    <button class="pri" id="doShare" data-i="shareNow">Share</button>
+    <div class="row">
+      <button class="ghost" id="doSave" data-i="save">Save image</button>
+      <button class="ghost" id="doLink" data-i="link">Copy link</button>
+    </div>
+    <button class="ghost" id="ssClose" data-i="close">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hide" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ---------- words ---------- */
+const T={
+en:{hero:"Turn your 2027 goals into a game",heroSub:"Fill 24 squares, post your card, and tick goals all year. Get 5 in a row: BINGO.",namePh:"Your name",filled:"{n}/24 filled",done:"{n}/24 done",editHint:"Tap a square to write a goal, or pick ideas below.",trackHint:"Tap a square when you achieve it. 5 in a row = BINGO.",toTrack:"Done! Start tracking",toEdit:"Edit my goals",share:"Share my card",shareNow:"Share",install:"Install app",ideas:"Need ideas? Tap to add",surprise:"Fill the rest for me",shuffle:"Shuffle",theme:"Colour",clear:"Start over",clearAgain:"Tap again to erase everything",footer:"Free, no sign-up. Your card stays on your phone.",cellTitle:"Your goal",cellPh:"e.g. Read 12 books",saveBtn:"Save",remove:"Clear square",cancel:"Cancel",story:"Story",post:"Post",save:"Save image",link:"Copy link",close:"Close",copied:"Link copied. Send it to a friend!",saved:"Image saved",full:"Your card is full",needMore:"Fill all 24 squares first ({n} left)",bingo:"BINGO!",bingoN:"{n} BINGO",free:"Be proud of myself",goalsOf:"{name}'s goals",myGoals:"My goals for 2027",makeYours:"Make yours",shareText:"My 2027 goals bingo. Make yours in 60 seconds:",friendTitle:"{name} shared their 2027 Bingo",friendMine:"Make my own card",friendBack:"Back to my card",year:"2027",
+cats:{health:"Health",money:"Money",growth:"Growth",fun:"Fun & travel",people:"People",calm:"Faith & calm"}},
+fr:{hero:"Transforme tes objectifs 2027 en jeu",heroSub:"Remplis 24 cases, poste ta carte et coche tes objectifs toute l'année. 5 alignées : BINGO.",namePh:"Ton prénom",filled:"{n}/24 remplies",done:"{n}/24 réussies",editHint:"Touche une case pour écrire un objectif, ou choisis une idée plus bas.",trackHint:"Touche une case quand tu l'as réussie. 5 alignées = BINGO.",toTrack:"C'est fait ! Je commence",toEdit:"Modifier mes objectifs",share:"Partager ma carte",shareNow:"Partager",install:"Installer l'app",ideas:"Besoin d'idées ? Touche pour ajouter",surprise:"Remplis le reste pour moi",shuffle:"Mélanger",theme:"Couleur",clear:"Recommencer",clearAgain:"Touche encore pour tout effacer",footer:"Gratuit, sans inscription. Ta carte reste sur ton téléphone.",cellTitle:"Ton objectif",cellPh:"ex. Lire 12 livres",saveBtn:"Enregistrer",remove:"Vider la case",cancel:"Annuler",story:"Story",post:"Post",save:"Enregistrer l'image",link:"Copier le lien",close:"Fermer",copied:"Lien copié. Envoie-le à un ami !",saved:"Image enregistrée",full:"Ta carte est pleine",needMore:"Remplis d'abord les 24 cases (encore {n})",bingo:"BINGO !",bingoN:"{n} BINGO",free:"Être fier(e) de moi",goalsOf:"Les objectifs de {name}",myGoals:"Mes objectifs 2027",makeYours:"Crée la tienne",shareText:"Mon bingo d'objectifs 2027. Crée le tien en 60 secondes :",friendTitle:"{name} a partagé son Bingo 2027",friendMine:"Créer ma carte",friendBack:"Revenir à ma carte",year:"2027",
+cats:{health:"Santé",money:"Argent",growth:"Évolution",fun:"Loisirs & voyages",people:"Proches",calm:"Foi & sérénité"}},
+ar:{hero:"حوّل أهدافك لسنة 2027 إلى لعبة",heroSub:"املأ 24 خانة، انشر بطاقتك، وأشّر على أهدافك طوال السنة. 5 في صف واحد: بينغو!",namePh:"اسمك",filled:"{n}/24 مملوءة",done:"{n}/24 منجزة",editHint:"اضغط على خانة لتكتب هدفًا، أو اختر من الأفكار في الأسفل.",trackHint:"اضغط على الخانة عندما تحقق الهدف. 5 في صف = بينغو.",toTrack:"انتهيت! ابدأ المتابعة",toEdit:"تعديل أهدافي",share:"شارك بطاقتي",shareNow:"مشاركة",install:"ثبّت التطبيق",ideas:"تحتاج أفكارًا؟ اضغط للإضافة",surprise:"املأ الباقي عني",shuffle:"خلط",theme:"اللون",clear:"ابدأ من جديد",clearAgain:"اضغط مرة أخرى لمسح كل شيء",footer:"مجاني وبدون تسجيل. بطاقتك تبقى على هاتفك.",cellTitle:"هدفك",cellPh:"مثلًا: قراءة 12 كتابًا",saveBtn:"حفظ",remove:"إفراغ الخانة",cancel:"إلغاء",story:"ستوري",post:"منشور",save:"حفظ الصورة",link:"نسخ الرابط",close:"إغلاق",copied:"تم نسخ الرابط. أرسله لصديق!",saved:"تم حفظ الصورة",full:"بطاقتك ممتلئة",needMore:"املأ الخانات الـ24 أولًا (بقي {n})",bingo:"بينغو!",bingoN:"{n} بينغو",free:"أن أكون فخورًا بنفسي",goalsOf:"أهداف {name}",myGoals:"أهدافي لسنة 2027",makeYours:"اصنع بطاقتك",shareText:"بطاقة أهدافي لسنة 2027. اصنع بطاقتك في 60 ثانية:",friendTitle:"{name} شارك بطاقة بينغو 2027",friendMine:"اصنع بطاقتي",friendBack:"العودة إلى بطاقتي",year:"2027",
+cats:{health:"الصحة",money:"المال",growth:"التطور",fun:"الترفيه والسفر",people:"العائلة والأصدقاء",calm:"الإيمان والهدوء"}}};
+
+const IDEAS={
+en:{health:["Drink 2L of water a day","10k steps a day for a month","Run a 5K","Gym 3 times a week","Sleep before midnight for 30 days","Cook at home 5 days a week","30 days without sugar","Learn to swim"],
+money:["Save one month of salary","Build an emergency fund","Track every expense for 3 months","A no-spend month","Pay off a debt","Start a side hustle","Make my first investment","Sell things I don't use"],
+growth:["Read 12 books","Learn the basics of a new language","Get a certificate","Get my driving licence","Start a blog or YouTube channel","Finish an online course","Learn a bit of coding","Ask for a raise"],
+fun:["Visit a new country","Go to a concert","Watch a sunrise","Try 10 new restaurants","Take a solo trip","Go camping","Cook a dish I've never made","A photo every day for a month"],
+people:["Call my parents every week","Plan a family trip","Make a new friend","Write a letter to someone I love","Host a dinner","Visit my grandparents more","Help a stranger","Reconnect with an old friend"],
+calm:["Pray on time","Finish reading the Quran","Give to charity every month","Meditate 10 minutes a day","One day a week off social media","Journal every night","Volunteer once","Say no without guilt"]},
+fr:{health:["Boire 2 L d'eau par jour","10 000 pas par jour pendant un mois","Courir 5 km","Sport 3 fois par semaine","Dormir avant minuit pendant 30 jours","Cuisiner maison 5 jours sur 7","30 jours sans sucre","Apprendre à nager"],
+money:["Économiser un mois de salaire","Créer une épargne de secours","Noter chaque dépense pendant 3 mois","Un mois sans achats inutiles","Rembourser une dette","Lancer un projet à côté","Faire mon premier investissement","Vendre ce que je n'utilise pas"],
+growth:["Lire 12 livres","Apprendre les bases d'une langue","Obtenir un certificat","Passer le permis","Lancer un blog ou une chaîne YouTube","Finir une formation en ligne","Apprendre un peu à coder","Demander une augmentation"],
+fun:["Visiter un nouveau pays","Aller à un concert","Voir un lever de soleil","Tester 10 nouveaux restos","Partir seul(e) en voyage","Faire du camping","Cuisiner un plat inédit","Une photo par jour pendant un mois"],
+people:["Appeler mes parents chaque semaine","Organiser un voyage en famille","Me faire un nouvel ami","Écrire une lettre à un proche","Inviter des amis à dîner","Voir plus souvent mes grands-parents","Aider un inconnu","Reprendre contact avec un vieil ami"],
+calm:["Prier à l'heure","Finir la lecture du Coran","Donner à une association chaque mois","Méditer 10 minutes par jour","Un jour par semaine sans réseaux","Écrire un journal chaque soir","Faire du bénévolat","Dire non sans culpabiliser"]},
+ar:{health:["شرب لترين من الماء يوميًا","10 آلاف خطوة يوميًا لمدة شهر","الجري 5 كيلومترات","الرياضة 3 مرات في الأسبوع","النوم قبل منتصف الليل لمدة 30 يومًا","الطبخ في البيت 5 أيام في الأسبوع","30 يومًا بدون سكر","تعلّم السباحة"],
+money:["ادخار راتب شهر كامل","إنشاء صندوق للطوارئ","تسجيل كل المصاريف لمدة 3 أشهر","شهر بدون مشتريات غير ضرورية","تسديد دين","بدء مشروع جانبي","أول استثمار لي","بيع الأشياء التي لا أستعملها"],
+growth:["قراءة 12 كتابًا","تعلّم أساسيات لغة جديدة","الحصول على شهادة","الحصول على رخصة السياقة","إطلاق مدونة أو قناة يوتيوب","إكمال دورة على الإنترنت","تعلّم البرمجة قليلًا","طلب زيادة في الراتب"],
+fun:["زيارة بلد جديد","حضور حفل موسيقي","مشاهدة شروق الشمس","تجربة 10 مطاعم جديدة","السفر وحدي","التخييم","طبخ طبق جديد","صورة كل يوم لمدة شهر"],
+people:["الاتصال بوالديّ كل أسبوع","رحلة مع العائلة","تكوين صداقة جديدة","كتابة رسالة لشخص عزيز","دعوة الأصدقاء للعشاء","زيارة الأجداد أكثر","مساعدة شخص غريب","التواصل مع صديق قديم"],
+calm:["الصلاة في وقتها","ختم القرآن","التصدق كل شهر","التأمل 10 دقائق يوميًا","يوم في الأسبوع بدون مواقع التواصل","كتابة يومياتي كل ليلة","التطوع مرة واحدة","قول لا بدون شعور بالذنب"]}};
+
+const THEMES={
+sunset:{bg:"#ff6b4a",card:"#fff4e6",cell:"#ffffff",ink:"#2b1a12",accent:"#ffd23f",mark:"#ff6b4a",sub:"#8a5a44"},
+matcha:{bg:"#2f5d50",card:"#eef5e9",cell:"#ffffff",ink:"#17302a",accent:"#f2c14e",mark:"#2f8a6a",sub:"#557a6c"},
+night:{bg:"#1b1f3b",card:"#2a2f5a",cell:"#363c70",ink:"#f3f1ff",accent:"#ffb547",mark:"#ff7ac6",sub:"#b9b4e6"},
+blush:{bg:"#f2a7b8",card:"#fff7f9",cell:"#ffffff",ink:"#3b1f2b",accent:"#ffd6e0",mark:"#e0457b",sub:"#9a5f72"},
+zellige:{bg:"#0e5e6f",card:"#f6efe2",cell:"#ffffff",ink:"#10343b",accent:"#e4a72b",mark:"#0e7c8a",sub:"#5f7f84"},
+mono:{bg:"#111111",card:"#f4f1ea",cell:"#ffffff",ink:"#111111",accent:"#e8e1cf",mark:"#111111",sub:"#6b665c"}};
+
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i);
+const KEY="bingo2027";
+const LINES=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],[0,6,12,18,24],[4,8,12,16,20]];
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const isAr=s=>/[\u0600-\u06FF]/.test(s);
+const shuffleArr=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function guessLang(){const l=(navigator.language||"en").slice(0,2);return T[l]?l:"en"}
+function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.cells)||S.cells.length!==25)S=blank();
+const t=()=>T[S.lang];
+if(!S.freeSet)S.cells[12]=t().free;
+S.done[12]=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const filledCount=st=>st.cells.filter((c,i)=>i!==12&&c.trim()).length;
+const doneCount=st=>st.done.filter((d,i)=>i!==12&&d).length;
+const winLines=st=>LINES.filter(l=>l.every(i=>st.done[i]));
+let toastT;
+function toast(msg){const e=$("toast");e.textContent=msg;e.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add("hide"),2600)}
+
+/* ---------- link encoding ---------- */
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");const bin=atob(s);const b=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b))}
+const siteUrl=()=>location.protocol.startsWith("http")?location.origin+location.pathname:"https://hibadoi.github.io/bingo2027/";
+const siteShort=()=>siteUrl().replace(/^https?:\/\//,"").replace(/\/$/,"").replace(/\/index\.html$/,"");
+function cardLink(){const d=S.done.reduce((m,v,i)=>v?m|(1<<i):m,0);return siteUrl()+"#c="+enc({n:S.name.slice(0,24),t:S.theme,l:S.lang,c:S.cells.map(x=>x.slice(0,60)),d})}
+
+/* ---------- theme and language ---------- */
+function applyTheme(){const th=THEMES[S.theme]||THEMES.sunset;for(const [k,v] of Object.entries(th))document.documentElement.style.setProperty("--"+k,v);document.querySelector('meta[name=theme-color]').content=th.bg}
+function applyLang(){
+  const L=t();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.body.classList.toggle("ar",S.lang==="ar");
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=L[e.dataset.i];if(v)e.textContent=v});
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=L[e.dataset.ph]);
+  document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===S.lang));
+}
+
+/* ---------- board ---------- */
+let wins=new Set();
+function renderGrid(){
+  const g=$("grid");g.textContent="";
+  wins=new Set(winLines(S).flat());
+  S.cells.forEach((txt,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="cell";b.dataset.i=i;
+    if(i===12)b.classList.add("free");
+    if(!txt.trim()){b.classList.add("empty");b.textContent="+";b.setAttribute("aria-label","Empty square")}
+    else{b.textContent=txt;if(isAr(txt))b.dir="rtl"}
+    if(S.mode==="track"&&S.done[i])b.classList.add("done");
+    if(S.mode==="track"&&wins.has(i))b.classList.add("win");
+    b.setAttribute("aria-pressed",S.mode==="track"&&S.done[i]?"true":"false");
+    g.appendChild(b);
+  });
+  requestAnimationFrame(fitCells);
+  const L=t(),bc=winLines(S).length;
+  $("count").textContent=S.mode==="track"?fmt(L.done,{n:doneCount(S)})+(bc?" · "+fmt(L.bingoN,{n:bc}):""):fmt(L.filled,{n:filledCount(S)});
+  $("hint").textContent=S.mode==="track"?L.trackHint:L.editHint;
+  $("modeBtn").textContent=S.mode==="track"?L.toEdit:L.toTrack;
+  $("editPanel").classList.toggle("hide",S.mode==="track");
+  $("hero").classList.toggle("hide",S.mode==="track"&&filledCount(S)===24);
+}
+function fitCells(){
+  document.querySelectorAll("#grid .cell:not(.empty)").forEach(b=>{
+    let fs=15;b.style.fontSize=fs+"px";
+    while(fs>8.5&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)){fs-=.5;b.style.fontSize=fs+"px"}
+    if(b.scrollWidth>b.clientWidth+1)b.style.overflowWrap="anywhere";
+  });
+}
+addEventListener("resize",()=>requestAnimationFrame(fitCells));
+function renderAll(){applyTheme();applyLang();$("name").value=S.name;renderGrid();renderCats();renderThemes()}
+
+/* ideas */
+let cat="health";
+function renderCats(){
+  const L=t();$("cats").innerHTML="";
+  Object.keys(L.cats).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=L.cats[k];b.dataset.c=k;b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cat);b.classList.toggle("on",k===cat);$("cats").appendChild(b)});
+  renderIdeas();
+}
+function renderIdeas(){
+  const box=$("ideas");box.textContent="";const have=new Set(S.cells.map(c=>c.trim()));
+  IDEAS[S.lang][cat].forEach(s=>{const b=document.createElement("button");b.type="button";b.textContent=s;if(have.has(s))b.classList.add("used");box.appendChild(b)});
+}
+const nextEmpty=()=>S.cells.findIndex((c,i)=>i!==12&&!c.trim());
+function addGoal(s){
+  if(S.cells.some(c=>c.trim()===s))return;
+  const i=nextEmpty();if(i<0){toast(t().full);return}
+  S.cells[i]=s;save();renderGrid();renderIdeas();
+  const el=$("grid").children[i];el&&el.animate&&el.animate([{transform:"scale(.6)"},{transform:"scale(1)"}],{duration:220});
+}
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderCats()});
+$("ideas").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("used"))addGoal(b.textContent)});
+$("surpriseBtn").addEventListener("click",()=>{
+  const have=new Set(S.cells.map(c=>c.trim()));
+  const pool=shuffleArr(Object.values(IDEAS[S.lang]).flat().filter(s=>!have.has(s)));
+  S.cells.forEach((c,i)=>{if(i!==12&&!c.trim()&&pool.length)S.cells[i]=pool.pop()});save();renderGrid();renderIdeas();
+});
+$("shuffleBtn").addEventListener("click",()=>{
+  const idx=[...Array(25).keys()].filter(i=>i!==12);const items=shuffleArr(idx.map(i=>[S.cells[i],S.done[i]]));
+  idx.forEach((i,k)=>{S.cells[i]=items[k][0];S.done[i]=items[k][1]});save();renderGrid();
+});
+
+/* themes */
+function renderThemes(){
+  const box=$("themes");box.textContent="";
+  Object.entries(THEMES).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.dataset.t=k;b.style.background=`linear-gradient(135deg,${v.bg} 50%,${v.accent} 50%)`;b.setAttribute("aria-label",k);b.classList.toggle("on",k===S.theme);box.appendChild(b)});
+}
+$("themes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.theme=b.dataset.t;save();applyTheme();renderThemes()});
+
+/* language */
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  const old=t().free;S.lang=b.dataset.lang;if(!S.freeSet||S.cells[12]===old){S.cells[12]=t().free;S.freeSet=false}save();renderAll()});
+
+/* name */
+$("name").addEventListener("input",()=>{S.name=$("name").value;save()});
+
+/* tap a square */
+let editing=-1;
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest(".cell");if(!b)return;const i=+b.dataset.i;
+  if(S.mode==="track"){
+    if(i===12||!S.cells[i].trim())return;
+    const before=winLines(S).length;S.done[i]=!S.done[i];save();renderGrid();
+    const after=winLines(S).length;
+    if(after>before){celebrate();toast(t().bingo+" "+fmt(t().bingoN,{n:after}))}
+    else if(S.done[i]&&navigator.vibrate)navigator.vibrate(30);
+    if(doneCount(S)===24){celebrate();celebrate()}
+    return;
+  }
+  editing=i;$("cellText").value=S.cells[i];$("cellSheet").classList.remove("hide");setTimeout(()=>$("cellText").focus(),50);
+});
+const closeCell=()=>{editing=-1;$("cellSheet").classList.add("hide")};
+$("cellCancel").addEventListener("click",closeCell);
+$("cellSheet").addEventListener("click",e=>{if(e.target.id==="cellSheet")closeCell()});
+$("cellClear").addEventListener("click",()=>{if(editing<0)return;S.cells[editing]=editing===12?t().free:"";S.done[editing]=editing===12;if(editing===12)S.freeSet=false;save();renderGrid();renderIdeas();closeCell()});
+$("cellForm").addEventListener("submit",e=>{e.preventDefault();if(editing<0)return;const v=$("cellText").value.replace(/\s+/g," ").trim();
+  S.cells[editing]=v||(editing===12?t().free:"");if(editing===12)S.freeSet=!!v;if(!v&&editing!==12)S.done[editing]=false;save();renderGrid();renderIdeas();closeCell()});
+$("cellText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("cellForm").requestSubmit()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeCell();closeShare()}});
+
+/* mode */
+$("modeBtn").addEventListener("click",()=>{
+  if(S.mode==="edit"){const left=24-filledCount(S);if(left>0){toast(fmt(t().needMore,{n:left}));const i=nextEmpty();const el=$("grid").children[i];el&&el.animate&&el.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:350});return}
+    S.mode="track";save();renderGrid();scrollTo({top:0,behavior:"smooth"});celebrate()}
+  else{S.mode="edit";save();renderGrid()}
+});
+
+/* start over (two taps) */
+let clearArm=0;
+$("clearBtn").addEventListener("click",()=>{
+  if(Date.now()-clearArm>3000){clearArm=Date.now();toast(t().clearAgain);return}
+  const keep={lang:S.lang,theme:S.theme,name:S.name};S=Object.assign(blank(),keep);S.cells[12]=t().free;save();renderAll();toast("✓")});
+
+/* ---------- picture of the card ---------- */
+function wrapText(ctx,text,maxW){
+  const words=text.split(/\s+/);const lines=[];let cur="";
+  for(const w of words){const test=cur?cur+" "+w:w;if(ctx.measureText(test).width<=maxW||!cur)cur=test;else{lines.push(cur);cur=w}}
+  if(cur)lines.push(cur);
+  return lines.flatMap(l=>{if(ctx.measureText(l).width<=maxW)return [l];const out=[];let c="";for(const ch of l){if(ctx.measureText(c+ch).width>maxW&&c){out.push(c);c=ch}else c+=ch}if(c)out.push(c);return out});
+}
+function fitCell(ctx,text,w,h,family,weight){
+  for(let size=Math.round(w*0.2);size>=Math.round(w*0.085);size-=1){
+    ctx.font=`${weight} ${size}px ${family}`;
+    if(text.split(/\s+/).some(wd=>ctx.measureText(wd).width>w))continue;
+    const lines=wrapText(ctx,text,w);const lh=size*1.12;
+    if(lines.length*lh<=h)return {lines,size,lh};
+  }
+  const size=Math.round(w*0.085);ctx.font=`${weight} ${size}px ${family}`;const lh=size*1.12;
+  let lines=wrapText(ctx,text,w);const max=Math.max(1,Math.floor(h/lh));if(lines.length>max){lines=lines.slice(0,max);lines[max-1]=lines[max-1].replace(/.{0,2}$/,"…")}
+  return {lines,size,lh};
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function drawCard(st,format){
+  const th=THEMES[st.theme]||THEMES.sunset,L=T[st.lang]||T.en,ar=st.lang==="ar";
+  const W=1080,H=format==="story"?1920:1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+  const latin="Fredoka, system-ui, sans-serif",arab="Cairo, system-ui, sans-serif",UI=ar?arab:latin;
+  try{await Promise.all(["700 60px Fredoka","500 40px Fredoka","800 60px Cairo","600 40px Cairo"].map(f=>document.fonts.load(f)))}catch(e){}
+  ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);
+  // soft confetti dots in the background
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let k=0;k<26;k++){ctx.globalAlpha=.18;ctx.fillStyle=k%2?th.accent:"#ffffff";ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,6+rnd()*16,0,7);ctx.fill()}
+  ctx.globalAlpha=1;
+  const story=format==="story";
+  const gridW=story?960:760,gx=(W-gridW)/2,gap=story?14:12,cs=(gridW-4*gap)/5;
+  const topY=story?120:40;
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.direction=ar?"rtl":"ltr";
+  ctx.fillStyle="#ffffff";ctx.font=`700 ${story?230:150}px ${latin}`;ctx.fillText("2027",W/2,topY+(story?200:135));
+  const who=st.name.trim()?fmt(L.goalsOf,{name:st.name.trim()}):L.myGoals;
+  ctx.font=`${ar?800:700} ${story?60:46}px ${UI}`;ctx.fillText(who,W/2,topY+(story?290:200),W-120);
+  // card
+  const headH=story?86:68,cardY=topY+(story?340:228),cardH=headH+gridW+(story?40:30);
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle=th.card;rr(ctx,gx-30,cardY,gridW+60,cardH,46);ctx.fill();ctx.restore();
+  ctx.direction="ltr";ctx.fillStyle=th.mark;ctx.font=`700 ${story?64:54}px ${latin}`;
+  "BINGO".split("").forEach((ch,k)=>ctx.fillText(ch,gx+k*(cs+gap)+cs/2,cardY+headH-12));
+  const gy=cardY+headH+(story?10:6);
+  const wins=new Set(LINES.filter(l=>l.every(i=>st.done[i])).flat());
+  st.cells.forEach((txt,i)=>{
+    const r=Math.floor(i/5),c=i%5,x=gx+c*(cs+gap),y=gy+r*(cs+gap);
+    const isDone=st.done[i]&&i!==12;
+    ctx.fillStyle=i===12?th.accent:isDone?th.mark:th.cell;rr(ctx,x,y,cs,cs,22);ctx.fill();
+    if(wins.has(i)){ctx.lineWidth=6;ctx.strokeStyle=th.mark;rr(ctx,x+3,y+3,cs-6,cs-6,20);ctx.stroke()}
+    const s=(txt||"").trim();
+    if(s){const rtl=isAr(s),fam=rtl?arab:latin,f=fitCell(ctx,s,cs-24,isDone?cs-60:cs-24,fam,rtl?800:500);
+      ctx.direction=rtl?"rtl":"ltr";ctx.fillStyle=isDone?"#ffffff":th.ink;ctx.textBaseline="middle";
+      const y0=y+cs/2+(isDone?14:0)-(f.lines.length-1)*f.lh/2;f.lines.forEach((ln,k)=>ctx.fillText(ln,x+cs/2,y0+k*f.lh));ctx.textBaseline="alphabetic"}
+    if(isDone){const r0=cs*.13,cx0=x+cs-r0-8,cy0=y+r0+8;ctx.save();ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(cx0,cy0,r0,0,7);ctx.fill();
+      ctx.strokeStyle=th.mark;ctx.lineWidth=r0*.32;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(cx0-r0*.45,cy0+r0*.02);ctx.lineTo(cx0-r0*.1,cy0+r0*.38);ctx.lineTo(cx0+r0*.5,cy0-r0*.35);ctx.stroke();ctx.restore()}
+  });
+  // footer
+  const dc=st.done.filter((d,i)=>i!==12&&d).length,bc=LINES.filter(l=>l.every(i=>st.done[i])).length;
+  ctx.direction=ar?"rtl":"ltr";ctx.fillStyle="#ffffff";ctx.textAlign="center";
+  const fy=cardY+cardH+(story?110:78);
+  if(dc){ctx.font=`${ar?800:700} ${story?54:42}px ${UI}`;ctx.fillText(fmt(L.done,{n:dc})+(bc?"  ·  "+fmt(L.bingoN,{n:bc}):""),W/2,fy)}
+  ctx.font=`${ar?600:500} ${story?38:32}px ${UI}`;ctx.globalAlpha=.95;
+  ctx.fillText(L.makeYours+": "+siteShort(),W/2,H-(story?110:44));ctx.globalAlpha=1;
+  return cv;
+}
+
+/* ---------- share ---------- */
+let fmtSel="story",lastBlob=null;
+async function refreshShot(){
+  const cv=await drawCard(S,fmtSel);
+  lastBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  const img=$("shot");if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(lastBlob);
+}
+$("shareBtn").addEventListener("click",async()=>{
+  if(!S.name.trim()){$("name").focus()}
+  $("shareSheet").classList.remove("hide");await refreshShot();
+});
+function closeShare(){$("shareSheet").classList.add("hide")}
+$("ssClose").addEventListener("click",closeShare);
+$("shareSheet").addEventListener("click",e=>{if(e.target.id==="shareSheet")closeShare()});
+document.querySelector(".seg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;fmtSel=b.dataset.fmt;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));await refreshShot()});
+function saveImg(){if(!lastBlob)return;const a=document.createElement("a");a.href=URL.createObjectURL(lastBlob);a.download=`bingo-2027-${fmtSel}.png`;document.body.appendChild(a);a.click();a.remove();toast(t().saved)}
+$("doSave").addEventListener("click",saveImg);
+$("doShare").addEventListener("click",async()=>{
+  if(!lastBlob)await refreshShot();
+  const file=new File([lastBlob],`bingo-2027.png`,{type:"image/png"}),link=cardLink(),text=t().shareText+" "+link;
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text});
+    else if(navigator.share)await navigator.share({text,url:link});
+    else{saveImg();await copyLink()}
+  }catch(e){if(e&&e.name!=="AbortError"){saveImg()}}
+});
+async function copyLink(){const link=cardLink();try{await navigator.clipboard.writeText(t().shareText+" "+link);toast(t().copied)}catch(e){prompt("",link)}}
+$("doLink").addEventListener("click",copyLink);
+
+/* ---------- a friend's card from a link ---------- */
+function showFriend(o){
+  const st={lang:T[o.l]?o.l:"en",theme:THEMES[o.t]?o.t:"sunset",name:String(o.n||"").slice(0,24),cells:Array.from({length:25},(_,i)=>String((o.c||[])[i]||"").slice(0,60)),done:Array.from({length:25},(_,i)=>!!((+o.d||0)&(1<<i))||i===12)};
+  const box=document.createElement("section");box.className="friend";box.id="friendBox";
+  const p=document.createElement("p");p.style.fontWeight="700";p.textContent=fmt(t().friendTitle,{name:st.name||"🙂"});
+  const img=document.createElement("img");img.alt="";img.style.cssText="width:100%;border-radius:14px;display:block;margin-bottom:12px";
+  const row=document.createElement("div");row.className="row";
+  const mine=document.createElement("button");mine.className="pri";mine.textContent=t().friendMine;
+  mine.onclick=()=>{box.remove();history.replaceState(null,"",location.pathname);$("board").scrollIntoView({behavior:"smooth"})};
+  row.append(mine);box.append(p,img,row);
+  document.querySelector("main").prepend(box);
+  drawCard(st,"post").then(cv=>img.src=cv.toDataURL("image/png"));
+}
+function readHash(){const m=location.hash.match(/#c=([\w-]+)/);if(!m)return;try{showFriend(dec(m[1]))}catch(e){}}
+
+/* ---------- confetti ---------- */
+function celebrate(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("fx"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const th=THEMES[S.theme],cols=[th.mark,th.accent,"#ffffff",th.ink];
+  const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*4)],r:Math.random()*6}));
+  let f=0;(function step(){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.6);ctx.restore()});
+    if(++f<110)requestAnimationFrame(step);else ctx.clearRect(0,0,cv.width,cv.height)})();
+}
+
+/* ---------- install ---------- */
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installBtn").hidden=true});
+
+renderAll();readHash();
+addEventListener("hashchange",()=>{document.getElementById("friendBox")?.remove();readHash()});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
