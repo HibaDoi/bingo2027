@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .logo{font-weight:700;font-size:20px;letter-spacing:.3px}
 .langs{display:flex;gap:4px;background:rgba(0,0,0,.15);border-radius:99px;padding:3px}
 .langs button{min-height:34px;padding:0 12px;border-radius:99px;background:transparent;color:#fff;font-size:14px}
-.langs button.on{background:#fff;color:var(--ink)}
+.langs button.on{background:#fff;color:#2b1a12}
 .hero{color:#fff;padding:18px 0 8px}
 .hero h1{font-size:clamp(34px,9vw,48px);line-height:1.02;margin:0 0 10px}
 .hero p{margin:0;font-size:17px;opacity:.95;max-width:30em}
@@ -68,10 +68,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .grid{direction:ltr}
 .cell{position:relative;aspect-ratio:1;background:var(--cell);border-radius:12px;padding:4px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.12;font-weight:500;overflow:hidden;color:var(--ink);min-height:0;border:2px solid transparent;overflow-wrap:normal;word-break:normal;hyphens:manual}
 .cell.empty{color:var(--sub);font-size:22px;font-weight:500;border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);background:transparent}
-.cell.free{background:var(--accent)}
-.cell.done{background:var(--mark);color:#fff;font-weight:700;padding-top:20px;animation:stamp .3s ease-out}
+.cell.free{background:var(--accent);color:#2b1a12}
+.cell.done{background:var(--mark);color:var(--onmark);font-weight:700;padding-top:20px;animation:stamp .3s ease-out}
 .cell.done::after{content:"✓";position:absolute;top:3px;inset-inline-end:3px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--mark);font-size:12px;line-height:18px;font-weight:700}
-.cell.free.done{background:var(--accent);color:var(--ink)}
+.cell.free.done{background:var(--accent);color:#2b1a12}
 .cell.free.done::after{display:none}
 .cell.win{border-color:var(--mark)}
 .cell[dir=rtl]{direction:rtl}
@@ -91,6 +91,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <button data-v="list" role="tab"><span data-i="vList">List</span></button>
     <button data-v="plus" role="tab"><span data-i="vPlus">Plus</span><span class="star">★</span></button>
   </div>
+<style>
+.cards{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 0;scrollbar-width:none}
+.cards button{flex:none;min-height:38px;border-radius:99px;padding:0 14px;font-size:14px;background:rgba(0,0,0,.18);color:#fff}
+.cards button.on{background:#fff;color:#2b1a12}
+.cards .add{background:transparent;border:2px dashed rgba(255,255,255,.7);color:#fff}
+.tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tpls button{min-height:64px;border-radius:14px;background:var(--cell);color:var(--ink);border:2px solid transparent;font-weight:700;padding:8px}
+.tpls button.on{border-color:var(--mark)}
+.sheet input{min-height:48px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:14px;padding:0 12px;background:var(--cell);color:var(--ink)}
+</style>
+  <div class="cards" id="cardsRow" role="group" aria-label="Cards"></div>
   <section class="board" id="board">
     <div class="bhead">
       <input id="name" maxlength="24" autocomplete="off" data-ph="namePh" placeholder="Your name" aria-label="Your name">
@@ -146,7 +157,7 @@ footer a{color:#fff}
 .goals{display:grid;gap:8px;margin-top:10px}
 .goal{background:var(--cell);border-radius:16px;padding:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
 .gchk{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:transparent;font-size:20px}
-.gchk[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:#fff}
+.gchk[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--onmark)}
 .gtext{font-weight:500;line-height:1.25;overflow-wrap:anywhere}
 .goal.isdone .gtext{text-decoration:line-through;text-decoration-color:var(--mark);text-decoration-thickness:2px}
 .gmeta{font-size:13px;color:var(--sub);margin-top:2px}
@@ -195,19 +206,42 @@ footer a{color:#fff}
 .lock::after{content:"🔒";position:absolute;right:-4px;bottom:-4px;font-size:14px}
 .locked{text-align:center;padding:10px 0}
 </style>
+<style>
+.phero{background:linear-gradient(135deg,var(--mark),color-mix(in srgb,var(--mark) 65%,#000));color:var(--onmark);border-radius:20px;padding:22px 16px;text-align:center;margin-bottom:12px}
+.phero .pstar{font-size:40px;line-height:1}
+.phero h2{font-size:28px;margin:6px 0 4px;color:inherit}
+.phero p{margin:0;opacity:.95}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pf{background:var(--cell);border-radius:16px;padding:12px}
+.pf svg{width:30px;height:30px;color:var(--mark)}
+.pf b{display:block;margin:6px 0 2px;line-height:1.2}
+.pf span{font-size:13px;color:var(--sub);line-height:1.3;display:block}
+@media(max-width:360px){.pgrid{grid-template-columns:1fr}}
+.ystats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.ystats div{background:var(--cell);border-radius:14px;padding:10px;text-align:center}
+.ystats b{display:block;font-size:28px;color:var(--mark);line-height:1.1}
+.ystats span{font-size:13px;color:var(--sub)}
+.ybars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:110px;margin:12px 0 4px;direction:ltr}
+.ybars i{display:block;background:var(--mark);border-radius:6px 6px 2px 2px;min-height:4px}
+.ylab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--sub);text-align:center;direction:ltr}
+</style>
   <section class="panel hide" id="plusView">
-    <h2 data-i="plusTitle">Bingo 2027 Plus</h2>
-    <p class="why" data-i="plusSub"></p>
-    <table class="cmp"><thead><tr><th></th><th data-i="fFree">Free</th><th data-i="fPlus">Plus</th></tr></thead>
-      <tbody id="cmpBody"></tbody></table>
+    <div class="phero"><div class="pstar">★</div><h2 data-i="plusHero">Unlock everything</h2><p data-i="plusSub"></p></div>
     <div id="plusCta"></div>
+    <div class="pgrid" id="pfeat"></div>
+    <p class="why" data-i="plusFreeIncl"></p>
     <label class="opt" id="noMarkRow"><input type="checkbox" id="noMarkChk"><span data-i="noMark"></span></label>
+    <div id="yearBox" style="margin-top:18px">
+      <h2 data-i="yearTitle">My year</h2>
+      <div id="yearBody"></div>
+      <button class="big" id="yearShare" style="width:100%;margin-top:12px" data-i="shareYear">Share my year</button>
+    </div>
   </section>
 
   <section class="panel">
     <h2 data-i="theme">Colour</h2>
     <div class="themes" id="themes"></div>
-    <div class="row" style="margin-top:14px"><button class="ghost" id="clearBtn" data-i="clear">Start over</button></div>
+    <div class="row" style="margin-top:14px"><button class="ghost" id="clearBtn" data-i="clear">Start over</button><button class="ghost hide" id="delCardBtn" data-i="delCard">Delete this card</button></div>
   </section>
 </main>
 <footer class="wrap"><span data-i="footer">Free, no sign-up. Your card stays on your phone.</span></footer>
@@ -255,6 +289,14 @@ footer a{color:#fff}
   </div>
 </div>
 
+<div id="newSheet" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="nsTitle">
+  <form class="sheet" id="newForm">
+    <h2 id="nsTitle" data-i="newCardTitle">Start a new card</h2>
+    <div class="tpls" id="tpls"></div>
+    <input id="newName" maxlength="30" data-ph="cardName" aria-label="Card name">
+    <div class="row"><button class="pri" type="submit" data-i="create">Create card</button><button class="ghost" type="button" id="newCancel" data-i="cancel">Cancel</button></div>
+  </form>
+</div>
 <div id="toast" class="toast hide" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -262,11 +304,11 @@ footer a{color:#fff}
 {
 /* ---------- words ---------- */
 const T={
-en:{vPlus:"Plus",plusTitle:"Bingo 2027 Plus",plusSub:"More tools to actually reach your goals.",fFree:"Free",fPlus:"Plus",f1:"Bingo card, ideas and tracking",f2:"Share to your Story and send to friends",f3:"Goal list with steps and target months",f4:"Monthly check-ins in your calendar",f5:"All 6 colours (2 in Free)",f6:"Images without the \"Make yours\" line",plusFree:"Plus is free during launch. Enjoy every feature!",plusBuy:"Get Plus · {p}",plusHave:"You have Plus. Thank you!",noMark:"Hide the \"Make yours\" line on my images",plusOnly:"This is a Plus feature",plusLocked:"The goal list is part of Plus.",seePlus:"See Plus",hero:"Turn your 2027 goals into a game",heroSub:"Fill 24 squares, post your card, and tick goals all year. Get 5 in a row: BINGO.",namePh:"Your name",filled:"{n}/24 filled",done:"{n}/24 done",editHint:"Tap a square to write a goal, or pick ideas below.",trackHint:"Tap a square when you achieve it. 5 in a row = BINGO.",toTrack:"Done! Start tracking",toEdit:"Edit my goals",share:"Share my card",shareNow:"Share",install:"Install app",ideas:"Need ideas? Tap to add",surprise:"Fill the rest for me",shuffle:"Shuffle",theme:"Colour",clear:"Start over",clearAgain:"Tap again to erase everything",footer:"Free, no sign-up. Your card stays on your phone.",cellTitle:"Your goal",cellPh:"e.g. Read 12 books",saveBtn:"Save",remove:"Clear square",cancel:"Cancel",story:"Story",post:"Post",save:"Save image",link:"Copy link",close:"Close",copied:"Link copied. Send it to a friend!",saved:"Image saved",full:"Your card is full",needMore:"Fill all 24 squares first ({n} left)",bingo:"BINGO!",bingoN:"{n} BINGO",free:"Be proud of myself",goalsOf:"{name}'s goals",myGoals:"My goals for 2027",makeYours:"Make yours",shareText:"My 2027 goals bingo. Make yours in 60 seconds:",friendTitle:"{name} shared their 2027 Bingo",friendMine:"Make my own card",friendBack:"Back to my card",year:"2027",vCard:"Card",vList:"List",listTitle:"My goals, step by step",listSum:"{d}/24 done · {s} steps ticked",listEmpty:"Fill your card first, then plan each goal here.",steps:"{a}/{b} steps",addStep:"Add",stepPh:"Add a step, e.g. buy running shoes",month:"Target month",noMonth:"Any time",checkins:"Add monthly check-ins to my calendar",icsDone:"Calendar file saved. Open it to add the reminders.",autoDone:"All steps done. Goal ticked!",goalsDone:"{n} goals",bingoLines:"{n} BINGO lines",
+en:{myCard:"My goals",newCard:"New card",newCardTitle:"Start a new card",tplBlank:"Blank card",tplRamadan:"Ramadan 2027",tplCouple:"Couple goals",tplStudent:"Student year",cardName:"Card name",create:"Create card",delCard:"Delete this card",delAgain:"Tap again to delete this card",yearTitle:"My year",yearDone:"goals done",yearBingo:"BINGO lines",yearSteps:"steps ticked",yearBest:"Best month",yearNone:"Tick goals to see your year grow here.",shareYear:"Share my year",yearImg:"MY 2027 SO FAR",plusHero:"Unlock everything",plusFreeIncl:"Free always includes the card, ideas, tracking and sharing.",p1t:"Multiple cards + templates",p1d:"Ramadan 2027, Couple, Student, or your own.",p2t:"Goal list with steps",p2d:"Break each goal into small steps and months.",p3t:"My year",p3d:"A monthly chart and a \"My 2027 so far\" image.",p4t:"Premium designs",p4d:"Royal gold, Ramadan night, Candy and all colours.",p5t:"Monthly check-ins",p5d:"A reminder in your calendar on the 1st.",p6t:"Clean images",p6d:"Remove the link line from your pictures.",vPlus:"Plus",plusTitle:"Bingo 2027 Plus",plusSub:"More tools to actually reach your goals.",fFree:"Free",fPlus:"Plus",f1:"Bingo card, ideas and tracking",f2:"Share to your Story and send to friends",f3:"Goal list with steps and target months",f4:"Monthly check-ins in your calendar",f5:"All 6 colours (2 in Free)",f6:"Images without the \"Make yours\" line",plusFree:"Plus is free during launch. Enjoy every feature!",plusBuy:"Get Plus · {p}",plusHave:"You have Plus. Thank you!",noMark:"Hide the \"Make yours\" line on my images",plusOnly:"This is a Plus feature",plusLocked:"The goal list is part of Plus.",seePlus:"See Plus",hero:"Turn your 2027 goals into a game",heroSub:"Fill 24 squares, post your card, and tick goals all year. Get 5 in a row: BINGO.",namePh:"Your name",filled:"{n}/24 filled",done:"{n}/24 done",editHint:"Tap a square to write a goal, or pick ideas below.",trackHint:"Tap a square when you achieve it. 5 in a row = BINGO.",toTrack:"Done! Start tracking",toEdit:"Edit my goals",share:"Share my card",shareNow:"Share",install:"Install app",ideas:"Need ideas? Tap to add",surprise:"Fill the rest for me",shuffle:"Shuffle",theme:"Colour",clear:"Start over",clearAgain:"Tap again to erase everything",footer:"Free, no sign-up. Your card stays on your phone.",cellTitle:"Your goal",cellPh:"e.g. Read 12 books",saveBtn:"Save",remove:"Clear square",cancel:"Cancel",story:"Story",post:"Post",save:"Save image",link:"Copy link",close:"Close",copied:"Link copied. Send it to a friend!",saved:"Image saved",full:"Your card is full",needMore:"Fill all 24 squares first ({n} left)",bingo:"BINGO!",bingoN:"{n} BINGO",free:"Be proud of myself",goalsOf:"{name}'s goals",myGoals:"My goals for 2027",makeYours:"Make yours",shareText:"My 2027 goals bingo. Make yours in 60 seconds:",friendTitle:"{name} shared their 2027 Bingo",friendMine:"Make my own card",friendBack:"Back to my card",year:"2027",vCard:"Card",vList:"List",listTitle:"My goals, step by step",listSum:"{d}/24 done · {s} steps ticked",listEmpty:"Fill your card first, then plan each goal here.",steps:"{a}/{b} steps",addStep:"Add",stepPh:"Add a step, e.g. buy running shoes",month:"Target month",noMonth:"Any time",checkins:"Add monthly check-ins to my calendar",icsDone:"Calendar file saved. Open it to add the reminders.",autoDone:"All steps done. Goal ticked!",goalsDone:"{n} goals",bingoLines:"{n} BINGO lines",
 cats:{health:"Health",money:"Money",growth:"Growth",fun:"Fun & travel",people:"People",calm:"Faith & calm"}},
-fr:{vPlus:"Plus",plusTitle:"Bingo 2027 Plus",plusSub:"Plus d'outils pour vraiment atteindre tes objectifs.",fFree:"Gratuit",fPlus:"Plus",f1:"Carte bingo, idées et suivi",f2:"Partage en Story et envoi aux amis",f3:"Liste d'objectifs avec étapes et mois visé",f4:"Rappel chaque mois dans ton agenda",f5:"Les 6 couleurs (2 en gratuit)",f6:"Images sans la ligne « Crée la tienne »",plusFree:"Plus est gratuit pendant le lancement. Profite de tout !",plusBuy:"Obtenir Plus · {p}",plusHave:"Tu as Plus. Merci !",noMark:"Masquer la ligne « Crée la tienne » sur mes images",plusOnly:"C'est une fonction Plus",plusLocked:"La liste d'objectifs fait partie de Plus.",seePlus:"Voir Plus",hero:"Transforme tes objectifs 2027 en jeu",heroSub:"Remplis 24 cases, poste ta carte et coche tes objectifs toute l'année. 5 alignées : BINGO.",namePh:"Ton prénom",filled:"{n}/24 remplies",done:"{n}/24 réussies",editHint:"Touche une case pour écrire un objectif, ou choisis une idée plus bas.",trackHint:"Touche une case quand tu l'as réussie. 5 alignées = BINGO.",toTrack:"C'est fait ! Je commence",toEdit:"Modifier mes objectifs",share:"Partager ma carte",shareNow:"Partager",install:"Installer l'app",ideas:"Besoin d'idées ? Touche pour ajouter",surprise:"Remplis le reste pour moi",shuffle:"Mélanger",theme:"Couleur",clear:"Recommencer",clearAgain:"Touche encore pour tout effacer",footer:"Gratuit, sans inscription. Ta carte reste sur ton téléphone.",cellTitle:"Ton objectif",cellPh:"ex. Lire 12 livres",saveBtn:"Enregistrer",remove:"Vider la case",cancel:"Annuler",story:"Story",post:"Post",save:"Enregistrer l'image",link:"Copier le lien",close:"Fermer",copied:"Lien copié. Envoie-le à un ami !",saved:"Image enregistrée",full:"Ta carte est pleine",needMore:"Remplis d'abord les 24 cases (encore {n})",bingo:"BINGO !",bingoN:"{n} BINGO",free:"Être fier(e) de moi",goalsOf:"Les objectifs de {name}",myGoals:"Mes objectifs 2027",makeYours:"Crée la tienne",shareText:"Mon bingo d'objectifs 2027. Crée le tien en 60 secondes :",friendTitle:"{name} a partagé son Bingo 2027",friendMine:"Créer ma carte",friendBack:"Revenir à ma carte",year:"2027",vCard:"Carte",vList:"Liste",listTitle:"Mes objectifs, étape par étape",listSum:"{d}/24 réussis · {s} étapes cochées",listEmpty:"Remplis d'abord ta carte, puis planifie chaque objectif ici.",steps:"{a}/{b} étapes",addStep:"Ajouter",stepPh:"Ajoute une étape, ex. acheter des baskets",month:"Mois visé",noMonth:"N'importe quand",checkins:"Ajouter un rappel chaque mois à mon agenda",icsDone:"Fichier agenda enregistré. Ouvre-le pour ajouter les rappels.",autoDone:"Toutes les étapes faites. Objectif coché !",goalsDone:"{n} objectifs",bingoLines:"{n} lignes BINGO",
+fr:{myCard:"Mes objectifs",newCard:"Nouvelle carte",newCardTitle:"Créer une nouvelle carte",tplBlank:"Carte vide",tplRamadan:"Ramadan 2027",tplCouple:"Objectifs de couple",tplStudent:"Année étudiante",cardName:"Nom de la carte",create:"Créer la carte",delCard:"Supprimer cette carte",delAgain:"Touche encore pour supprimer cette carte",yearTitle:"Mon année",yearDone:"objectifs réussis",yearBingo:"lignes BINGO",yearSteps:"étapes cochées",yearBest:"Meilleur mois",yearNone:"Coche des objectifs pour voir ton année ici.",shareYear:"Partager mon année",yearImg:"MON 2027 JUSQU'ICI",plusHero:"Débloque tout",plusFreeIncl:"La version gratuite garde toujours la carte, les idées, le suivi et le partage.",p1t:"Plusieurs cartes + modèles",p1d:"Ramadan 2027, Couple, Étudiant, ou la tienne.",p2t:"Liste d'objectifs avec étapes",p2d:"Découpe chaque objectif en petites étapes et en mois.",p3t:"Mon année",p3d:"Un graphique mensuel et une image « Mon 2027 jusqu'ici ».",p4t:"Designs premium",p4d:"Royal or, Nuit du Ramadan, Bonbon et toutes les couleurs.",p5t:"Rappel mensuel",p5d:"Un rappel dans ton agenda le 1er du mois.",p6t:"Images épurées",p6d:"Retire la ligne du lien de tes images.",vPlus:"Plus",plusTitle:"Bingo 2027 Plus",plusSub:"Plus d'outils pour vraiment atteindre tes objectifs.",fFree:"Gratuit",fPlus:"Plus",f1:"Carte bingo, idées et suivi",f2:"Partage en Story et envoi aux amis",f3:"Liste d'objectifs avec étapes et mois visé",f4:"Rappel chaque mois dans ton agenda",f5:"Les 6 couleurs (2 en gratuit)",f6:"Images sans la ligne « Crée la tienne »",plusFree:"Plus est gratuit pendant le lancement. Profite de tout !",plusBuy:"Obtenir Plus · {p}",plusHave:"Tu as Plus. Merci !",noMark:"Masquer la ligne « Crée la tienne » sur mes images",plusOnly:"C'est une fonction Plus",plusLocked:"La liste d'objectifs fait partie de Plus.",seePlus:"Voir Plus",hero:"Transforme tes objectifs 2027 en jeu",heroSub:"Remplis 24 cases, poste ta carte et coche tes objectifs toute l'année. 5 alignées : BINGO.",namePh:"Ton prénom",filled:"{n}/24 remplies",done:"{n}/24 réussies",editHint:"Touche une case pour écrire un objectif, ou choisis une idée plus bas.",trackHint:"Touche une case quand tu l'as réussie. 5 alignées = BINGO.",toTrack:"C'est fait ! Je commence",toEdit:"Modifier mes objectifs",share:"Partager ma carte",shareNow:"Partager",install:"Installer l'app",ideas:"Besoin d'idées ? Touche pour ajouter",surprise:"Remplis le reste pour moi",shuffle:"Mélanger",theme:"Couleur",clear:"Recommencer",clearAgain:"Touche encore pour tout effacer",footer:"Gratuit, sans inscription. Ta carte reste sur ton téléphone.",cellTitle:"Ton objectif",cellPh:"ex. Lire 12 livres",saveBtn:"Enregistrer",remove:"Vider la case",cancel:"Annuler",story:"Story",post:"Post",save:"Enregistrer l'image",link:"Copier le lien",close:"Fermer",copied:"Lien copié. Envoie-le à un ami !",saved:"Image enregistrée",full:"Ta carte est pleine",needMore:"Remplis d'abord les 24 cases (encore {n})",bingo:"BINGO !",bingoN:"{n} BINGO",free:"Être fier(e) de moi",goalsOf:"Les objectifs de {name}",myGoals:"Mes objectifs 2027",makeYours:"Crée la tienne",shareText:"Mon bingo d'objectifs 2027. Crée le tien en 60 secondes :",friendTitle:"{name} a partagé son Bingo 2027",friendMine:"Créer ma carte",friendBack:"Revenir à ma carte",year:"2027",vCard:"Carte",vList:"Liste",listTitle:"Mes objectifs, étape par étape",listSum:"{d}/24 réussis · {s} étapes cochées",listEmpty:"Remplis d'abord ta carte, puis planifie chaque objectif ici.",steps:"{a}/{b} étapes",addStep:"Ajouter",stepPh:"Ajoute une étape, ex. acheter des baskets",month:"Mois visé",noMonth:"N'importe quand",checkins:"Ajouter un rappel chaque mois à mon agenda",icsDone:"Fichier agenda enregistré. Ouvre-le pour ajouter les rappels.",autoDone:"Toutes les étapes faites. Objectif coché !",goalsDone:"{n} objectifs",bingoLines:"{n} lignes BINGO",
 cats:{health:"Santé",money:"Argent",growth:"Évolution",fun:"Loisirs & voyages",people:"Proches",calm:"Foi & sérénité"}},
-ar:{vPlus:"بلس",plusTitle:"بينغو 2027 بلس",plusSub:"أدوات إضافية لتحقق أهدافك فعلًا.",fFree:"مجاني",fPlus:"بلس",f1:"بطاقة البينغو والأفكار والمتابعة",f2:"المشاركة في الستوري وإرسالها للأصدقاء",f3:"قائمة الأهداف مع الخطوات والشهر المستهدف",f4:"تذكير شهري في تقويمك",f5:"كل الألوان الستة (لونان في المجاني)",f6:"صور بدون سطر «اصنع بطاقتك»",plusFree:"بلس مجاني خلال فترة الإطلاق. استمتع بكل الميزات!",plusBuy:"احصل على بلس · {p}",plusHave:"لديك بلس. شكرًا لك!",noMark:"إخفاء سطر «اصنع بطاقتك» من صوري",plusOnly:"هذه ميزة في بلس",plusLocked:"قائمة الأهداف جزء من بلس.",seePlus:"اطّلع على بلس",hero:"حوّل أهدافك لسنة 2027 إلى لعبة",heroSub:"املأ 24 خانة، انشر بطاقتك، وأشّر على أهدافك طوال السنة. 5 في صف واحد: بينغو!",namePh:"اسمك",filled:"{n}/24 مملوءة",done:"{n}/24 منجزة",editHint:"اضغط على خانة لتكتب هدفًا، أو اختر من الأفكار في الأسفل.",trackHint:"اضغط على الخانة عندما تحقق الهدف. 5 في صف = بينغو.",toTrack:"انتهيت! ابدأ المتابعة",toEdit:"تعديل أهدافي",share:"شارك بطاقتي",shareNow:"مشاركة",install:"ثبّت التطبيق",ideas:"تحتاج أفكارًا؟ اضغط للإضافة",surprise:"املأ الباقي عني",shuffle:"خلط",theme:"اللون",clear:"ابدأ من جديد",clearAgain:"اضغط مرة أخرى لمسح كل شيء",footer:"مجاني وبدون تسجيل. بطاقتك تبقى على هاتفك.",cellTitle:"هدفك",cellPh:"مثلًا: قراءة 12 كتابًا",saveBtn:"حفظ",remove:"إفراغ الخانة",cancel:"إلغاء",story:"ستوري",post:"منشور",save:"حفظ الصورة",link:"نسخ الرابط",close:"إغلاق",copied:"تم نسخ الرابط. أرسله لصديق!",saved:"تم حفظ الصورة",full:"بطاقتك ممتلئة",needMore:"املأ الخانات الـ24 أولًا (بقي {n})",bingo:"بينغو!",bingoN:"{n} بينغو",free:"أن أكون فخورًا بنفسي",goalsOf:"أهداف {name}",myGoals:"أهدافي لسنة 2027",makeYours:"اصنع بطاقتك",shareText:"بطاقة أهدافي لسنة 2027. اصنع بطاقتك في 60 ثانية:",friendTitle:"{name} شارك بطاقة بينغو 2027",friendMine:"اصنع بطاقتي",friendBack:"العودة إلى بطاقتي",year:"2027",vCard:"البطاقة",vList:"القائمة",listTitle:"أهدافي خطوة بخطوة",listSum:"{d}/24 منجزة · {s} خطوات مُنجزة",listEmpty:"املأ بطاقتك أولًا، ثم خطّط لكل هدف هنا.",steps:"{a}/{b} خطوات",addStep:"إضافة",stepPh:"أضف خطوة، مثلًا: شراء حذاء رياضي",month:"الشهر المستهدف",noMonth:"في أي وقت",checkins:"أضف تذكيرًا شهريًا إلى تقويمي",icsDone:"تم حفظ ملف التقويم. افتحه لإضافة التذكيرات.",autoDone:"أنجزت كل الخطوات. تم تحقيق الهدف!",goalsDone:"{n} أهداف",bingoLines:"{n} خطوط بينغو",
+ar:{myCard:"أهدافي",newCard:"بطاقة جديدة",newCardTitle:"إنشاء بطاقة جديدة",tplBlank:"بطاقة فارغة",tplRamadan:"رمضان 2027",tplCouple:"أهداف الزوجين",tplStudent:"سنة دراسية",cardName:"اسم البطاقة",create:"إنشاء البطاقة",delCard:"حذف هذه البطاقة",delAgain:"اضغط مرة أخرى لحذف هذه البطاقة",yearTitle:"سنتي",yearDone:"أهداف منجزة",yearBingo:"خطوط بينغو",yearSteps:"خطوات منجزة",yearBest:"أفضل شهر",yearNone:"أشّر على أهدافك لترى تقدّم سنتك هنا.",shareYear:"شارك سنتي",yearImg:"سنتي 2027 حتى الآن",plusHero:"افتح كل الميزات",plusFreeIncl:"النسخة المجانية تبقى دائمًا: البطاقة والأفكار والمتابعة والمشاركة.",p1t:"عدة بطاقات + قوالب جاهزة",p1d:"رمضان 2027، الزوجان، الطالب، أو بطاقتك الخاصة.",p2t:"قائمة الأهداف مع الخطوات",p2d:"قسّم كل هدف إلى خطوات صغيرة وأشهر.",p3t:"سنتي",p3d:"رسم بياني شهري وصورة «سنتي 2027 حتى الآن».",p4t:"تصاميم مميزة",p4d:"الذهبي الملكي، ليالي رمضان، الحلوى وكل الألوان.",p5t:"تذكير شهري",p5d:"تذكير في تقويمك في أول كل شهر.",p6t:"صور نظيفة",p6d:"احذف سطر الرابط من صورك.",vPlus:"بلس",plusTitle:"بينغو 2027 بلس",plusSub:"أدوات إضافية لتحقق أهدافك فعلًا.",fFree:"مجاني",fPlus:"بلس",f1:"بطاقة البينغو والأفكار والمتابعة",f2:"المشاركة في الستوري وإرسالها للأصدقاء",f3:"قائمة الأهداف مع الخطوات والشهر المستهدف",f4:"تذكير شهري في تقويمك",f5:"كل الألوان الستة (لونان في المجاني)",f6:"صور بدون سطر «اصنع بطاقتك»",plusFree:"بلس مجاني خلال فترة الإطلاق. استمتع بكل الميزات!",plusBuy:"احصل على بلس · {p}",plusHave:"لديك بلس. شكرًا لك!",noMark:"إخفاء سطر «اصنع بطاقتك» من صوري",plusOnly:"هذه ميزة في بلس",plusLocked:"قائمة الأهداف جزء من بلس.",seePlus:"اطّلع على بلس",hero:"حوّل أهدافك لسنة 2027 إلى لعبة",heroSub:"املأ 24 خانة، انشر بطاقتك، وأشّر على أهدافك طوال السنة. 5 في صف واحد: بينغو!",namePh:"اسمك",filled:"{n}/24 مملوءة",done:"{n}/24 منجزة",editHint:"اضغط على خانة لتكتب هدفًا، أو اختر من الأفكار في الأسفل.",trackHint:"اضغط على الخانة عندما تحقق الهدف. 5 في صف = بينغو.",toTrack:"انتهيت! ابدأ المتابعة",toEdit:"تعديل أهدافي",share:"شارك بطاقتي",shareNow:"مشاركة",install:"ثبّت التطبيق",ideas:"تحتاج أفكارًا؟ اضغط للإضافة",surprise:"املأ الباقي عني",shuffle:"خلط",theme:"اللون",clear:"ابدأ من جديد",clearAgain:"اضغط مرة أخرى لمسح كل شيء",footer:"مجاني وبدون تسجيل. بطاقتك تبقى على هاتفك.",cellTitle:"هدفك",cellPh:"مثلًا: قراءة 12 كتابًا",saveBtn:"حفظ",remove:"إفراغ الخانة",cancel:"إلغاء",story:"ستوري",post:"منشور",save:"حفظ الصورة",link:"نسخ الرابط",close:"إغلاق",copied:"تم نسخ الرابط. أرسله لصديق!",saved:"تم حفظ الصورة",full:"بطاقتك ممتلئة",needMore:"املأ الخانات الـ24 أولًا (بقي {n})",bingo:"بينغو!",bingoN:"{n} بينغو",free:"أن أكون فخورًا بنفسي",goalsOf:"أهداف {name}",myGoals:"أهدافي لسنة 2027",makeYours:"اصنع بطاقتك",shareText:"بطاقة أهدافي لسنة 2027. اصنع بطاقتك في 60 ثانية:",friendTitle:"{name} شارك بطاقة بينغو 2027",friendMine:"اصنع بطاقتي",friendBack:"العودة إلى بطاقتي",year:"2027",vCard:"البطاقة",vList:"القائمة",listTitle:"أهدافي خطوة بخطوة",listSum:"{d}/24 منجزة · {s} خطوات مُنجزة",listEmpty:"املأ بطاقتك أولًا، ثم خطّط لكل هدف هنا.",steps:"{a}/{b} خطوات",addStep:"إضافة",stepPh:"أضف خطوة، مثلًا: شراء حذاء رياضي",month:"الشهر المستهدف",noMonth:"في أي وقت",checkins:"أضف تذكيرًا شهريًا إلى تقويمي",icsDone:"تم حفظ ملف التقويم. افتحه لإضافة التذكيرات.",autoDone:"أنجزت كل الخطوات. تم تحقيق الهدف!",goalsDone:"{n} أهداف",bingoLines:"{n} خطوط بينغو",
 cats:{health:"الصحة",money:"المال",growth:"التطور",fun:"الترفيه والسفر",people:"العائلة والأصدقاء",calm:"الإيمان والهدوء"}}};
 
 const IDEAS={
@@ -289,13 +331,28 @@ fun:["زيارة بلد جديد","حضور حفل موسيقي","مشاهدة �
 people:["الاتصال بوالديّ كل أسبوع","رحلة مع العائلة","تكوين صداقة جديدة","كتابة رسالة لشخص عزيز","دعوة الأصدقاء للعشاء","زيارة الأجداد أكثر","مساعدة شخص غريب","التواصل مع صديق قديم"],
 calm:["الصلاة في وقتها","ختم القرآن","التصدق كل شهر","التأمل 10 دقائق يوميًا","يوم في الأسبوع بدون مواقع التواصل","كتابة يومياتي كل ليلة","التطوع مرة واحدة","قول لا بدون شعور بالذنب"]}};
 
+
+const TEMPLATES={
+en:{ramadan:{free:"Bismillah",items:["Fast every day of Ramadan","Pray Taraweeh 20 nights","Finish the Quran this Ramadan","Read one juz a day","Pray Fajr on time all month","Give zakat al-fitr early","Feed a fasting person","Make iftar for my family","Visit a relative I haven't seen","Call my grandparents every week","Make dua at every iftar","Pray Friday at the mosque","Learn a new surah","Learn the meaning of Al-Fatiha","Give charity every Friday","No social media after Taraweeh","Pray the Laylat al-Qadr nights","Do one night of itikaf","Forgive someone","Avoid gossip all month","A healthy suhoor every day","Drink enough between iftar and suhoor","Help with a food drive","Smile at everyone"]},
+couple:{items:["Date night every week","Cook a new recipe together","A weekend trip together","Watch a sunrise together","Write each other a letter","Take a class together","No phones at dinner","Plan a surprise","Recreate our first date","Make a photo album","Save for a shared goal","Try a new sport together","Read the same book","Volunteer together","Visit a new city","Have a picnic","Say thank you every day","Plan our budget together","Learn each other's favourite song","A screen-free day together","Breakfast in bed","Visit both our families","30-day walking challenge","Celebrate a small win"]},
+student:{items:["Average above 15/20","Never miss a class","Do homework the same day","Study 2 hours a day","Read 6 books outside school","Learn the basics of a language","Get an internship","Write my CV","Join a club","Win a competition","Sleep 8 hours before exams","Make a revision planner","Help a classmate","Learn a bit of coding","Ace a group project","Ask more questions in class","Get my driving licence","Save from my pocket money","Phone max 2 hours a day","Sport 3 times a week","Visit a university open day","Apply for a scholarship","Finish an online course","Celebrate the end of exams"]}},
+fr:{ramadan:{free:"Bismillah",items:["Jeûner chaque jour du Ramadan","Prier les Tarawih 20 nuits","Finir le Coran ce Ramadan","Lire un juz par jour","Prier Fajr à l'heure tout le mois","Donner la zakat al-fitr tôt","Offrir l'iftar à un jeûneur","Préparer l'iftar pour la famille","Rendre visite à un proche oublié","Appeler mes grands-parents chaque semaine","Faire une dua à chaque iftar","Prier le vendredi à la mosquée","Apprendre une nouvelle sourate","Comprendre le sens d'Al-Fatiha","Une aumône chaque vendredi","Pas de réseaux après les Tarawih","Prier les nuits de Laylat al-Qadr","Faire une nuit d'i'tikaf","Pardonner à quelqu'un","Éviter les médisances tout le mois","Un suhour sain chaque jour","Bien boire entre iftar et suhour","Aider une collecte alimentaire","Sourire à tout le monde"]},
+couple:{items:["Un dîner en amoureux chaque semaine","Cuisiner une recette ensemble","Un week-end en voyage ensemble","Voir un lever de soleil ensemble","S'écrire une lettre","Suivre un cours ensemble","Pas de téléphone au dîner","Préparer une surprise","Refaire notre premier rendez-vous","Créer un album photo","Épargner pour un projet commun","Essayer un nouveau sport ensemble","Lire le même livre","Faire du bénévolat ensemble","Visiter une nouvelle ville","Faire un pique-nique","Dire merci chaque jour","Faire notre budget ensemble","Apprendre la chanson préférée de l'autre","Une journée sans écrans ensemble","Petit-déjeuner au lit","Voir nos deux familles","Défi marche de 30 jours","Fêter une petite victoire"]},
+student:{items:["Moyenne au-dessus de 15/20","Ne rater aucun cours","Faire les devoirs le jour même","Étudier 2 h par jour","Lire 6 livres hors école","Apprendre les bases d'une langue","Décrocher un stage","Faire mon CV","Rejoindre un club","Gagner un concours","Dormir 8 h avant les examens","Faire un planning de révision","Aider un camarade","Apprendre un peu à coder","Réussir un projet de groupe","Poser plus de questions en cours","Passer le permis","Épargner sur mon argent de poche","Téléphone 2 h max par jour","Sport 3 fois par semaine","Visiter une journée portes ouvertes","Postuler à une bourse","Finir une formation en ligne","Fêter la fin des examens"]}},
+ar:{ramadan:{free:"بسم الله",items:["صيام كل أيام رمضان","صلاة التراويح 20 ليلة","ختم القرآن في رمضان","قراءة جزء كل يوم","صلاة الفجر في وقتها طوال الشهر","إخراج زكاة الفطر مبكرًا","تفطير صائم","تحضير الإفطار للعائلة","زيارة قريب لم أره منذ مدة","الاتصال بالأجداد كل أسبوع","الدعاء عند كل إفطار","صلاة الجمعة في المسجد","حفظ سورة جديدة","فهم معاني الفاتحة","صدقة كل جمعة","لا مواقع تواصل بعد التراويح","إحياء ليالي القدر","الاعتكاف ليلة واحدة","مسامحة شخص ما","تجنّب الغيبة طوال الشهر","سحور صحي كل يوم","شرب الماء جيدًا بين الإفطار والسحور","المساعدة في قفة رمضان","الابتسامة في وجه الجميع"]},
+couple:{items:["عشاء خاص كل أسبوع","طبخ وصفة جديدة معًا","عطلة نهاية أسبوع معًا","مشاهدة شروق الشمس معًا","كتابة رسالة لبعضنا","حضور دورة معًا","بدون هاتف على العشاء","تحضير مفاجأة","إعادة أول موعد لنا","صنع ألبوم صور","الادخار لهدف مشترك","تجربة رياضة جديدة معًا","قراءة الكتاب نفسه","التطوع معًا","زيارة مدينة جديدة","نزهة في الطبيعة","قول شكرًا كل يوم","وضع ميزانيتنا معًا","تعلّم الأغنية المفضلة للآخر","يوم بدون شاشات معًا","فطور في السرير","زيارة عائلتينا","تحدي المشي 30 يومًا","الاحتفال بإنجاز صغير"]},
+student:{items:["معدل فوق 15/20","عدم تفويت أي حصة","إنجاز الواجبات في نفس اليوم","المراجعة ساعتين يوميًا","قراءة 6 كتب خارج المدرسة","تعلّم أساسيات لغة جديدة","الحصول على تدريب","كتابة سيرتي الذاتية","الانضمام إلى نادٍ","الفوز في مسابقة","النوم 8 ساعات قبل الامتحانات","وضع جدول للمراجعة","مساعدة زميل","تعلّم البرمجة قليلًا","إنجاز مشروع جماعي بنجاح","طرح أسئلة أكثر في القسم","الحصول على رخصة السياقة","الادخار من مصروفي","الهاتف ساعتين يوميًا كحد أقصى","الرياضة 3 مرات في الأسبوع","زيارة يوم أبواب مفتوحة لجامعة","التقدم لمنحة دراسية","إكمال دورة على الإنترنت","الاحتفال بنهاية الامتحانات"]}}};
+
 const THEMES={
 sunset:{bg:"#ff6b4a",card:"#fff4e6",cell:"#ffffff",ink:"#2b1a12",accent:"#ffd23f",mark:"#ff6b4a",sub:"#8a5a44"},
 matcha:{bg:"#2f5d50",card:"#eef5e9",cell:"#ffffff",ink:"#17302a",accent:"#f2c14e",mark:"#2f8a6a",sub:"#557a6c"},
 night:{bg:"#1b1f3b",card:"#2a2f5a",cell:"#363c70",ink:"#f3f1ff",accent:"#ffb547",mark:"#ff7ac6",sub:"#b9b4e6"},
 blush:{bg:"#f2a7b8",card:"#fff7f9",cell:"#ffffff",ink:"#3b1f2b",accent:"#ffd6e0",mark:"#e0457b",sub:"#9a5f72"},
 zellige:{bg:"#0e5e6f",card:"#f6efe2",cell:"#ffffff",ink:"#10343b",accent:"#e4a72b",mark:"#0e7c8a",sub:"#5f7f84"},
-mono:{bg:"#111111",card:"#f4f1ea",cell:"#ffffff",ink:"#111111",accent:"#e8e1cf",mark:"#111111",sub:"#6b665c"}};
+mono:{bg:"#111111",card:"#f4f1ea",cell:"#ffffff",ink:"#111111",accent:"#e8e1cf",mark:"#111111",sub:"#6b665c"},
+royal:{bg:"#0f3d2e",card:"#f7f1e1",cell:"#ffffff",ink:"#13261f",accent:"#d4af37",mark:"#b8860b",sub:"#6d6650",deco:"gold",premium:1},
+ramadan:{bg:"#14183a",card:"#1f2452",cell:"#2b3170",ink:"#fdf6e3",accent:"#e9c46a",mark:"#e9c46a",sub:"#b8b6d8",deco:"moon",premium:1},
+candy:{bg:"#7b5cff",card:"#fff7fb",cell:"#ffffff",ink:"#2a1650",accent:"#ffe066",mark:"#ff5fa2",sub:"#7d68a8",deco:"candy",premium:1}};
 
 /* ---------- helpers ---------- */
 const $=i=>document.getElementById(i);
@@ -305,7 +362,7 @@ const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const isAr=s=>/[\u0600-\u06FF]/.test(s);
 const shuffleArr=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function guessLang(){const l=(navigator.language||"en").slice(0,2);return T[l]?l:"en"}
-function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0,meta:Array.from({length:25},()=>({steps:[],m:0})),plus:false,noMark:false,view:"card"}}
+function blank(){const c=Array(25).fill("");return {v:1,lang:guessLang(),theme:"sunset",name:"",cells:c,done:Array(25).fill(false),mode:"edit",freeSet:false,bingos:0,meta:Array.from({length:25},()=>({steps:[],m:0})),plus:false,noMark:false,view:"card",doneAt:Array(25).fill(0),title:""}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.cells)||S.cells.length!==25)S=blank();
@@ -335,7 +392,9 @@ const siteShort=()=>siteUrl().replace(/^https?:\/\//,"").replace(/\/$/,"").repla
 function cardLink(){const d=S.done.reduce((m,v,i)=>v?m|(1<<i):m,0);return siteUrl()+"#c="+enc({n:S.name.slice(0,24),t:S.theme,l:S.lang,c:S.cells.map(x=>x.slice(0,60)),d})}
 
 /* ---------- theme and language ---------- */
-function applyTheme(){const th=THEMES[S.theme]||THEMES.sunset;for(const [k,v] of Object.entries(th))document.documentElement.style.setProperty("--"+k,v);document.querySelector('meta[name=theme-color]').content=th.bg}
+function lum(h){const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const onMark=th=>lum(th.mark)>.45?"#1d1a2e":"#ffffff";
+function applyTheme(){const th=THEMES[S.theme]||THEMES.sunset;for(const [k,v] of Object.entries(th))if(typeof v==="string")document.documentElement.style.setProperty("--"+k,v);document.documentElement.style.setProperty("--onmark",onMark(th));document.querySelector('meta[name=theme-color]').content=th.bg}
 function applyLang(){
   const L=t();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.body.classList.toggle("ar",S.lang==="ar");
   document.querySelectorAll("[data-i]").forEach(e=>{const v=L[e.dataset.i];if(v)e.textContent=v});
@@ -374,7 +433,7 @@ function fitCells(){
   });
 }
 addEventListener("resize",()=>requestAnimationFrame(fitCells));
-function renderAll(){applyTheme();applyLang();$("name").value=S.name;renderGrid();renderCats();renderThemes();if(typeof renderList==="function"){renderList();renderPlus()}}
+function renderAll(){applyTheme();applyLang();$("name").value=S.name;renderGrid();renderCats();renderThemes();if(typeof renderList==="function"){renderList();renderPlus();renderYear();renderCards();syncTitle()}}
 
 /* ideas */
 let cat="health";
@@ -457,16 +516,16 @@ let view=["card","list","plus"].includes(S.view)?S.view:"card";
 function setView(v){
   view=v;S.view=v;save();
   document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.setAttribute("aria-selected",b.dataset.v===v)});
-  $("board").classList.toggle("hide",v!=="card");$("mainActions").classList.toggle("hide",v!=="card");
+  $("board").classList.toggle("hide",v!=="card");$("cardsRow").classList.toggle("hide",v!=="card");$("mainActions").classList.toggle("hide",v!=="card");
   $("editPanel").classList.toggle("hide",v!=="card"||S.mode==="track");
   $("listView").classList.toggle("hide",v!=="list");$("plusView").classList.toggle("hide",v!=="plus");
-  if(v==="list")renderList();if(v==="plus")renderPlus();if(v==="card")requestAnimationFrame(fitCells);
+  if(v==="list")renderList();if(v==="plus"){renderPlus();renderYear()}if(v==="card")requestAnimationFrame(fitCells);
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 
 function toggleDone(i){
   if(i===12||!S.cells[i].trim())return;
-  const before=winLines(S).length;S.done[i]=!S.done[i];save();renderGrid();renderList();
+  const before=winLines(S).length;S.done[i]=!S.done[i];if(!S.doneAt)S.doneAt=Array(25).fill(0);S.doneAt[i]=S.done[i]?Date.now():0;save();renderGrid();renderList();
   const after=winLines(S).length;
   if(after>before){celebrate();toast(t().bingo+" "+fmt(t().bingoN,{n:after}))}
   else if(S.done[i]&&navigator.vibrate)navigator.vibrate(30);
@@ -547,11 +606,17 @@ $("icsBtn").addEventListener("click",()=>{
 /* ---------- Plus ---------- */
 const FREE_THEMES=["sunset","matcha"];
 const isPlus=()=>!CONFIG.payLink||S.plus===true;
+const PICONS=[
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>'];
 function renderPlus(){
   if(!$("plusView"))return;
-  const L=t(),rows=[["f1",1],["f2",1],["f3",0],["f4",0],["f5",0],["f6",0]];
-  $("cmpBody").innerHTML="";
-  rows.forEach(([k,free])=>{const tr=document.createElement("tr");const a=el("td",null,L[k]),b=el("td",free?"yes":"no",free?"✓":"–"),c=el("td","yes","✓");tr.append(a,b,c);$("cmpBody").append(tr)});
+  const L=t(),g=$("pfeat");g.textContent="";
+  [1,2,3,4,5,6].forEach((n,k)=>{const d=el("div","pf");d.insertAdjacentHTML("afterbegin",PICONS[k]);d.append(el("b",null,L["p"+n+"t"]),el("span",null,L["p"+n+"d"]));g.append(d)});
   const cta=$("plusCta");cta.textContent="";
   if(!CONFIG.payLink)cta.append(el("div","pbadge",L.plusFree));
   else if(S.plus)cta.append(el("div","pbadge",L.plusHave));
@@ -560,6 +625,134 @@ function renderPlus(){
 }
 $("noMarkChk").addEventListener("change",e=>{S.noMark=e.target.checked;save()});
 function goPlus(){toast(t().plusOnly);setView("plus")}
+/* ---------- Plus v2: several cards ---------- */
+const IDX="bingo2027.cards",CK=id=>"bingo2027.card."+id;
+let CI;try{CI=JSON.parse(localStorage.getItem(IDX))}catch(e){}
+if(!CI||!Array.isArray(CI.list)||!CI.list.length)CI={active:"main",list:[{id:"main",title:""}]};
+const saveIdx=()=>{try{localStorage.setItem(IDX,JSON.stringify(CI))}catch(e){}};
+function normalize(st){
+  if(!Array.isArray(st.cells)||st.cells.length!==25)st.cells=Array(25).fill("");
+  if(!Array.isArray(st.done)||st.done.length!==25)st.done=Array(25).fill(false);
+  if(!Array.isArray(st.meta)||st.meta.length!==25)st.meta=Array.from({length:25},()=>({steps:[],m:0}));
+  if(!Array.isArray(st.doneAt)||st.doneAt.length!==25)st.doneAt=Array(25).fill(0);
+  st.done[12]=true;return st;
+}
+normalize(S);
+const cardLabel=c=>c.id===CI.active?(S.title||(c.id==="main"?t().myCard:c.title||"…")):(c.title||(c.id==="main"?t().myCard:"…"));
+function renderCards(){
+  const row=$("cardsRow");if(!row)return;row.textContent="";
+  CI.list.forEach(c=>{const b=el("button",c.id===CI.active?"on":"",cardLabel(c));b.type="button";b.dataset.card=c.id;row.append(b)});
+  const add=el("button","add","+ "+t().newCard+(isPlus()?"":" ★"));add.type="button";add.dataset.card="__new";row.append(add);
+  $("delCardBtn").classList.toggle("hide",CI.active==="main");
+}
+function switchCard(id,skipSave){
+  if(id===CI.active)return;
+  if(!skipSave){try{localStorage.setItem(CK(CI.active),JSON.stringify(S))}catch(e){}}
+  let n=null;try{n=JSON.parse(localStorage.getItem(CK(id)))}catch(e){}
+  const lang=S.lang,name=S.name;
+  S=normalize(n||blank());S.lang=lang;if(!S.name)S.name=name;
+  CI.active=id;saveIdx();save();renderAll();setView("card");
+}
+$("cardsRow").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.card==="__new"){if(!isPlus()){goPlus();return}openNew();return}
+  switchCard(b.dataset.card)});
+let tplSel="ramadan";
+function openNew(){
+  const L=t(),box=$("tpls");box.textContent="";
+  [["ramadan",L.tplRamadan],["couple",L.tplCouple],["student",L.tplStudent],["blank",L.tplBlank]].forEach(([k,v])=>{const b=el("button",k===tplSel?"on":"",v);b.type="button";b.dataset.tpl=k;box.append(b)});
+  $("newName").value=tplSel==="blank"?"":L["tpl"+tplSel[0].toUpperCase()+tplSel.slice(1)];
+  $("newSheet").classList.remove("hide");
+}
+$("tpls").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tplSel=b.dataset.tpl;openNew()});
+$("newCancel").addEventListener("click",()=>$("newSheet").classList.add("hide"));
+$("newSheet").addEventListener("click",e=>{if(e.target.id==="newSheet")$("newSheet").classList.add("hide")});
+$("newForm").addEventListener("submit",e=>{
+  e.preventDefault();const L=t(),id="c"+Date.now().toString(36);
+  const c=blank();c.lang=S.lang;c.name=S.name;c.title=$("newName").value.trim().slice(0,30)||L.newCard;
+  c.theme=tplSel==="ramadan"?"ramadan":S.theme;
+  const tp=TEMPLATES[S.lang]&&TEMPLATES[S.lang][tplSel];
+  if(tp){let k=0;for(let i=0;i<25;i++){if(i===12)continue;c.cells[i]=tp.items[k++]||""}}
+  c.cells[12]=(tp&&tp.free)||L.free;c.freeSet=!!(tp&&tp.free);
+  try{localStorage.setItem(CK(id),JSON.stringify(c))}catch(err){}
+  CI.list.push({id,title:c.title});saveIdx();$("newSheet").classList.add("hide");switchCard(id);celebrate();
+});
+let delArm=0;
+$("delCardBtn").addEventListener("click",()=>{
+  if(CI.active==="main")return;
+  if(Date.now()-delArm>3000){delArm=Date.now();toast(t().delAgain);return}
+  const id=CI.active;try{localStorage.removeItem(CK(id))}catch(e){}
+  CI.list=CI.list.filter(c=>c.id!==id);CI.active="__deleted";switchCard("main",true);
+});
+function syncTitle(){const c=CI.list.find(c=>c.id===CI.active);if(c&&c.title!==S.title){c.title=S.title||"";saveIdx()}}
+
+/* ---------- Plus v2: my year ---------- */
+const YEAR=2027;
+function monthCounts(st){const m=Array(12).fill(0);st.done.forEach((d,i)=>{if(!d||i===12||!st.doneAt[i])return;const dt=new Date(st.doneAt[i]);const k=dt.getFullYear()<YEAR?0:dt.getFullYear()>YEAR?11:dt.getMonth();m[k]++});return m}
+const stepsTicked=st=>st.meta.reduce((n,m)=>n+m.steps.filter(x=>x.d).length,0);
+const mShort=k=>new Intl.DateTimeFormat(S.lang==="ar"?"ar-MA":S.lang,{month:"short"}).format(new Date(YEAR,k,1));
+function bestMonth(st){const m=monthCounts(st),mx=Math.max(...m);return mx?monthName(m.indexOf(mx)+1):"–"}
+function renderYear(){
+  const box=$("yearBox");if(!box)return;box.classList.toggle("hide",!isPlus());if(!isPlus())return;
+  const L=t(),body=$("yearBody");body.textContent="";const dc=doneCount(S);
+  $("yearShare").classList.toggle("hide",!dc);
+  if(!dc){body.append(el("p","why",L.yearNone));return}
+  const g=el("div","ystats");
+  [[dc+"/24",L.yearDone],[winLines(S).length,L.yearBingo],[stepsTicked(S),L.yearSteps],[bestMonth(S),L.yearBest]].forEach(([v,k])=>{const d=el("div");d.append(el("b",null,String(v)),el("span",null,k));g.append(d)});
+  const m=monthCounts(S),mx=Math.max(1,...m),bars=el("div","ybars"),lab=el("div","ylab");
+  m.forEach((v,k)=>{const i=el("i");i.style.height=Math.max(4,v/mx*100)+"%";i.title=v;bars.append(i);lab.append(el("span",null,mShort(k).slice(0,3)))});
+  body.append(g,bars,lab);
+}
+$("yearShare").addEventListener("click",()=>openShare("year"));
+
+async function drawYear(st,format){
+  const th=THEMES[st.theme]||THEMES.sunset,L=T[st.lang]||T.en,ar=st.lang==="ar";
+  const W=1080,H=format==="story"?1920:1350,story=format==="story",cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+  const latin="Fredoka, system-ui, sans-serif",arab="Cairo, system-ui, sans-serif",UI=ar?arab:latin,BW=ar?800:700;
+  try{await Promise.all(["700 60px Fredoka","500 40px Fredoka","800 60px Cairo","600 40px Cairo"].map(f=>document.fonts.load(f)))}catch(e){}
+  paintBg(ctx,th,W,H);
+  ctx.textAlign="center";ctx.direction=ar?"rtl":"ltr";ctx.fillStyle="#ffffff";
+  let y=story?200:110;ctx.font=`${BW} ${story?80:62}px ${UI}`;ctx.fillText(L.yearImg,W/2,y,W-100);
+  y+=story?75:58;ctx.font=`${ar?600:500} ${story?44:36}px ${UI}`;ctx.fillText(st.name.trim()?(st.title?st.name.trim()+" · "+st.title:st.name.trim()):(st.title||""),W/2,y,W-120);
+  const px=70,pw=W-140,py=y+(story?60:36),ph=story?1040:740;
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.2)";ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle=th.card;rr(ctx,px,py,pw,ph,44);ctx.fill();ctx.restore();
+  let cy=py+(story?230:170);const dc=doneCount(st);
+  ctx.direction="ltr";ctx.fillStyle=th.mark;ctx.font=`700 ${story?220:160}px ${latin}`;ctx.fillText(dc+"/24",W/2,cy);
+  ctx.direction=ar?"rtl":"ltr";cy+=story?70:54;ctx.fillStyle=th.ink;ctx.font=`${BW} ${story?48:38}px ${UI}`;ctx.fillText(L.yearDone,W/2,cy,pw-80);
+  // three small stats
+  cy+=story?110:76;const bm=monthCounts(st),bmx=Math.max(...bm);const cols=[[String(winLines(st).length),L.yearBingo],[String(stepsTicked(st)),L.yearSteps],[bmx?mShort(bm.indexOf(bmx)):"–",L.yearBest]];
+  const cw=pw/3;cols.forEach(([v,k],n)=>{const x=px+cw*(ar?2-n:n)+cw/2;ctx.fillStyle=th.mark;ctx.font=`${BW} ${story?60:46}px ${UI}`;ctx.fillText(v,x,cy,cw-20);ctx.fillStyle=th.sub;ctx.font=`${ar?600:500} ${story?30:24}px ${UI}`;ctx.fillText(k,x,cy+(story?44:34),cw-20)});
+  // month bars
+  const m=monthCounts(st),mx=Math.max(1,...m),bh=story?380:250,by=cy+(story?110:80)+bh,bw=(pw-120)/12,bx=px+60;
+  ctx.direction="ltr";
+  m.forEach((v,k)=>{const h=Math.max(8,v/mx*bh),x=bx+k*bw;ctx.fillStyle=v?th.mark:th.sub;ctx.globalAlpha=v?1:.25;rr(ctx,x+6,by-h,bw-12,h,10);ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle=th.sub;ctx.font=`500 ${story?26:20}px ${latin}`;ctx.fillText(new Intl.DateTimeFormat(st.lang==="ar"?"ar-MA":st.lang,{month:"narrow"}).format(new Date(YEAR,k,1)),x+bw/2,by+(story?40:30))});
+  ctx.direction=ar?"rtl":"ltr";ctx.fillStyle="#ffffff";
+  if(!(st===S&&S.noMark&&isPlus())){ctx.font=`${ar?600:500} ${story?38:32}px ${UI}`;ctx.fillText(L.makeYours+": "+siteShort(),W/2,H-(story?110:44))}
+  return cv;
+}
+
+/* background with the design's own decoration */
+function paintBg(ctx,th,W,H){
+  ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  if(th.deco==="moon"){
+    for(let k=0;k<70;k++){ctx.globalAlpha=.35+rnd()*.6;ctx.fillStyle=k%5?"#ffffff":th.accent;const r=1.5+rnd()*3.5;ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,r,0,7);ctx.fill()}
+    ctx.globalAlpha=1;const R=H>1500?90:70,cx=W-R-70,cy=H-(H>1500?330:230);ctx.fillStyle=th.accent;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+    ctx.fillStyle=th.bg;ctx.beginPath();ctx.arc(cx+R*.4,cy-R*.24,R*.88,0,7);ctx.fill();
+    return;
+  }
+  if(th.deco==="gold"){
+    ctx.strokeStyle=th.accent;ctx.lineWidth=6;rr(ctx,28,28,W-56,H-56,36);ctx.stroke();ctx.lineWidth=2;rr(ctx,44,44,W-88,H-88,28);ctx.stroke();
+    for(let k=0;k<18;k++){ctx.globalAlpha=.25;ctx.fillStyle=th.accent;ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,4+rnd()*10,0,7);ctx.fill()}ctx.globalAlpha=1;return;
+  }
+  if(th.deco==="candy"){
+    const cs=["#ff5fa2","#ffe066","#ffffff","#6ee7ff"];
+    for(let k=0;k<34;k++){ctx.globalAlpha=.35;ctx.fillStyle=cs[k%4];ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,10+rnd()*26,0,7);ctx.fill()}ctx.globalAlpha=1;return;
+  }
+  for(let k=0;k<26;k++){ctx.globalAlpha=.18;ctx.fillStyle=k%2?th.accent:"#ffffff";ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,6+rnd()*16,0,7);ctx.fill()}
+  ctx.globalAlpha=1;
+}
+
 
 /* ---------- picture of the card ---------- */
 function wrapText(ctx,text,maxW){
@@ -585,17 +778,13 @@ async function drawCard(st,format){
   const W=1080,H=format==="story"?1920:1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
   const latin="Fredoka, system-ui, sans-serif",arab="Cairo, system-ui, sans-serif",UI=ar?arab:latin;
   try{await Promise.all(["700 60px Fredoka","500 40px Fredoka","800 60px Cairo","600 40px Cairo"].map(f=>document.fonts.load(f)))}catch(e){}
-  ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);
-  // soft confetti dots in the background
-  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  for(let k=0;k<26;k++){ctx.globalAlpha=.18;ctx.fillStyle=k%2?th.accent:"#ffffff";ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,6+rnd()*16,0,7);ctx.fill()}
-  ctx.globalAlpha=1;
+  paintBg(ctx,th,W,H);
   const story=format==="story";
   const gridW=story?960:760,gx=(W-gridW)/2,gap=story?14:12,cs=(gridW-4*gap)/5;
   const topY=story?120:40;
   ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.direction=ar?"rtl":"ltr";
   ctx.fillStyle="#ffffff";ctx.font=`700 ${story?230:150}px ${latin}`;ctx.fillText("2027",W/2,topY+(story?200:135));
-  const who=st.name.trim()?fmt(L.goalsOf,{name:st.name.trim()}):L.myGoals;
+  const who=st.title?(st.name.trim()?st.name.trim()+" · "+st.title:st.title):(st.name.trim()?fmt(L.goalsOf,{name:st.name.trim()}):L.myGoals);
   ctx.font=`${ar?800:700} ${story?60:46}px ${UI}`;ctx.fillText(who,W/2,topY+(story?290:200),W-120);
   // card
   const headH=story?86:68,cardY=topY+(story?340:228),cardH=headH+gridW+(story?40:30);
@@ -611,7 +800,7 @@ async function drawCard(st,format){
     if(wins.has(i)){ctx.lineWidth=6;ctx.strokeStyle=th.mark;rr(ctx,x+3,y+3,cs-6,cs-6,20);ctx.stroke()}
     const s=(txt||"").trim();
     if(s){const rtl=isAr(s),fam=rtl?arab:latin,f=fitCell(ctx,s,cs-24,isDone?cs-60:cs-24,fam,rtl?800:500);
-      ctx.direction=rtl?"rtl":"ltr";ctx.fillStyle=isDone?"#ffffff":th.ink;ctx.textBaseline="middle";
+      ctx.direction=rtl?"rtl":"ltr";ctx.fillStyle=i===12?(lum(th.accent)>.45?"#1d1a2e":"#ffffff"):isDone?onMark(th):th.ink;ctx.textBaseline="middle";
       const y0=y+cs/2+(isDone?14:0)-(f.lines.length-1)*f.lh/2;f.lines.forEach((ln,k)=>ctx.fillText(ln,x+cs/2,y0+k*f.lh));ctx.textBaseline="alphabetic"}
     if(isDone){const r0=cs*.13,cx0=x+cs-r0-8,cy0=y+r0+8;ctx.save();ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(cx0,cy0,r0,0,7);ctx.fill();
       ctx.strokeStyle=th.mark;ctx.lineWidth=r0*.32;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(cx0-r0*.45,cy0+r0*.02);ctx.lineTo(cx0-r0*.1,cy0+r0*.38);ctx.lineTo(cx0+r0*.5,cy0-r0*.35);ctx.stroke();ctx.restore()}
@@ -627,13 +816,13 @@ async function drawCard(st,format){
 }
 
 /* ---------- share ---------- */
-let fmtSel="story",lastBlob=null;
+let fmtSel="story",lastBlob=null,shareKind="card";
 async function refreshShot(){
-  const cv=await drawCard(S,fmtSel);
+  const cv=shareKind==="year"?await drawYear(S,fmtSel):await drawCard(S,fmtSel);
   lastBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
   const img=$("shot");if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(lastBlob);
 }
-async function openShare(){$("ssTitle").textContent=t().share;$("shareSheet").classList.remove("hide");await refreshShot()}
+async function openShare(kind){shareKind=kind==="year"?"year":"card";$("ssTitle").textContent=shareKind==="year"?t().shareYear:t().share;$("shareSheet").classList.remove("hide");await refreshShot()}
 $("shareBtn").addEventListener("click",()=>{if(!S.name.trim()){$("name").focus()}openShare()});
 function closeShare(){$("shareSheet").classList.add("hide")}
 $("ssClose").addEventListener("click",closeShare);
